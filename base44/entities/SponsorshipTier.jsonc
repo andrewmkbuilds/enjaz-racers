@@ -1,0 +1,55 @@
+{
+  "name": "SponsorshipTier",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "amount_label": {
+      "type": "string",
+      "description": "e.g. AED 5,000+"
+    },
+    "tagline": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 700
+    },
+    "benefits": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "featured": {
+      "type": "boolean",
+      "default": false
+    },
+    "order": {
+      "type": "number",
+      "default": 0
+    }
+  },
+  "required": [
+    "name"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

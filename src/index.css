@@ -1,0 +1,170 @@
+@import url('https://api.fontshare.com/v2/css?f[]=clash-display@600,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Epilogue:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Brand palette */
+    --brand: 25 100% 50%;            /* #FF6900 Racing Orange */
+    --brand-foreground: 0 0% 100%;
+    --ink: 207 74% 12%;              /* #082135 Deep Navy */
+    --ink-foreground: 45 24% 93%;
+    --paper: 45 24% 93%;             /* #F4F2EB Warm Off-White */
+    --paper-foreground: 207 74% 12%;
+    --signal: 139 100% 42%;          /* #00D844 Racing Green */
+
+    --background: 45 24% 93%;
+    --foreground: 207 74% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 207 74% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 207 74% 12%;
+    --primary: 25 100% 50%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 207 74% 12%;
+    --secondary-foreground: 45 24% 93%;
+    --muted: 45 15% 88%;
+    --muted-foreground: 207 18% 38%;
+    --accent: 139 100% 42%;
+    --accent-foreground: 207 74% 12%;
+    --destructive: 0 72% 46%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 207 20% 84%;
+    --input: 207 20% 80%;
+    --ring: 139 100% 42%;
+    --chart-1: 25 100% 50%;
+    --chart-2: 139 100% 42%;
+    --chart-3: 207 74% 12%;
+    --chart-4: 45 24% 70%;
+    --chart-5: 25 60% 70%;
+    --radius: 0.25rem;
+    --font-heading: "Clash Display", ui-sans-serif, system-ui, sans-serif;
+    --font-display: "Clash Display", ui-sans-serif, system-ui, sans-serif;
+    --font-body: "Epilogue", ui-sans-serif, system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --sidebar-background: 207 74% 12%;
+    --sidebar-foreground: 45 24% 93%;
+    --sidebar-primary: 25 100% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 207 60% 18%;
+    --sidebar-accent-foreground: 45 24% 93%;
+    --sidebar-border: 207 50% 22%;
+    --sidebar-ring: 139 100% 42%;
+  }
+
+  .dark {
+    --background: 207 74% 8%;
+    --foreground: 45 24% 93%;
+    --card: 207 60% 11%;
+    --card-foreground: 45 24% 93%;
+    --popover: 207 60% 11%;
+    --popover-foreground: 45 24% 93%;
+    --primary: 25 100% 50%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 45 24% 93%;
+    --secondary-foreground: 207 74% 12%;
+    --muted: 207 45% 16%;
+    --muted-foreground: 45 12% 72%;
+    --accent: 139 100% 42%;
+    --accent-foreground: 207 74% 12%;
+    --border: 207 40% 20%;
+    --input: 207 40% 24%;
+    --ring: 139 100% 42%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-paper text-ink font-body antialiased;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: #ff6900;
+    color: #ffffff;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-heading;
+    letter-spacing: -0.03em;
+  }
+
+  :focus-visible {
+    outline: 2px solid #00d844;
+    outline-offset: 3px;
+  }
+}
+
+@layer utilities {
+  .clip-corner {
+    clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px));
+  }
+
+  .clip-arrow {
+    clip-path: polygon(0 0, calc(100% - 12px) 50%, 0 100%);
+  }
+
+  .checker-strip {
+    background-image: conic-gradient(#000 25%, transparent 0 50%, #000 0 75%, transparent 0);
+    background-size: 14px 14px;
+  }
+
+  .checker-strip-light {
+    background-image: conic-gradient(rgba(8, 33, 53, 0.14) 25%, transparent 0 50%, #0827c3 0 75%, transparent 0);
+    background-size: 14px 14px;
+  }
+
+  .grid-lines {
+    background-image:
+      linear-gradient(to right, rgba(8, 33, 53, 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(8, 33, 53, 0.06) 1px, transparent 1px);
+    background-size: 96px 96px;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+@layer components {
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+  }
+
+  .reveal-in {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    .reveal {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+
+    .animate-marquee,
+    .animate-arrow-slide {
+      animation: none !important;
+    }
+  }
+}

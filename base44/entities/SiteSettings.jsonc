@@ -1,0 +1,99 @@
+{
+  "name": "SiteSettings",
+  "type": "object",
+  "properties": {
+    "hero_eyebrow": {
+      "type": "string",
+      "description": "Small label above the hero headline"
+    },
+    "hero_headline": {
+      "type": "string",
+      "description": "Hero headline. Use a line break to split lines."
+    },
+    "hero_subheadline": {
+      "type": "string"
+    },
+    "hero_meta_left": {
+      "type": "string"
+    },
+    "hero_meta_right": {
+      "type": "string"
+    },
+    "intro_headline": {
+      "type": "string"
+    },
+    "intro_body": {
+      "type": "string",
+      "maxLength": 1200
+    },
+    "intro_body_secondary": {
+      "type": "string",
+      "maxLength": 1200
+    },
+    "mission": {
+      "type": "string",
+      "maxLength": 1200
+    },
+    "vision": {
+      "type": "string",
+      "maxLength": 1200
+    },
+    "about_body": {
+      "type": "string",
+      "maxLength": 2000
+    },
+    "footer_description": {
+      "type": "string",
+      "maxLength": 400
+    },
+    "location": {
+      "type": "string"
+    },
+    "contact_email": {
+      "type": "string"
+    },
+    "contact_phone": {
+      "type": "string"
+    },
+    "social_links": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "platform": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "seo_title": {
+      "type": "string"
+    },
+    "seo_description": {
+      "type": "string",
+      "maxLength": 400
+    }
+  },
+  "required": [],
+  "rls": {
+    "read": {},
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
