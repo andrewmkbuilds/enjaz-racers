@@ -44,7 +44,7 @@ export default function PartnersTeaser() {
                     <h3 className="font-heading text-lg font-semibold uppercase tracking-tight text-ink">
                       {tier.name}
                     </h3>
-                    <span className="font-mono text-[11px] tracking-[0.12em] text-brand">{tier.amount_label}</span>
+                    <span className="font-mono text-[11px] tracking-[0.12em] text-brand-ink">{tier.amount_label}</span>
                   </div>
                   <p className="mt-3 text-sm leading-relaxed text-ink/70">{tier.tagline}</p>
                 </Reveal>

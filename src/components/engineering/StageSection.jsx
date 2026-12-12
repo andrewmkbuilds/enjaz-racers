@@ -41,7 +41,7 @@ export default function StageSection({ stage, index }) {
             delay={80}
             className={cn("lg:col-span-6", reversed ? "lg:order-1 lg:pr-10" : "lg:order-2 lg:pl-10")}
           >
-            <span className="font-mono text-[10px] uppercase tracking-[0.24em] text-brand">
+            <span className="font-mono text-[10px] uppercase tracking-[0.24em] text-brand-ink">
               {stage.stage || String(index + 1).padStart(2, "0")} / Engineering
             </span>
             <h2 className="mt-4 font-heading text-[clamp(1.6rem,3.2vw,2.5rem)] font-semibold uppercase leading-[0.98] tracking-[-0.03em] text-ink">

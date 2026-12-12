@@ -84,14 +84,14 @@ export default function SponsorForm() {
         <h3 className="mt-5 font-heading text-2xl font-semibold uppercase tracking-tight text-ink">
           Enquiry received
         </h3>
-        <p className="mt-3 max-w-md text-sm leading-relaxed text-ink/60">
+        <p className="mt-3 max-w-md text-sm leading-relaxed text-ink/70">
           Thank you. Your partnership enquiry has been sent to the team and we will come back to you
           with the sponsorship proposal.
         </p>
         <button
           type="button"
           onClick={() => setStatus("idle")}
-          className="mt-6 font-mono text-[10px] uppercase tracking-[0.2em] text-brand underline underline-offset-4"
+          className="mt-6 font-mono text-[10px] uppercase tracking-[0.2em] text-brand-ink underline underline-offset-4"
         >
           Send another enquiry
         </button>
@@ -216,7 +216,7 @@ export default function SponsorForm() {
         )}
       </button>
 
-      <p className="text-xs leading-relaxed text-white/65">
+      <p className="text-xs leading-relaxed text-white/75">
         Your details are stored so the team can respond to your enquiry. We do not share them with
         anyone else.
       </p>

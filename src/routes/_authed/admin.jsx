@@ -25,7 +25,7 @@ function AdminLayout() {
           <h1 className="mt-4 font-heading text-xl font-semibold uppercase tracking-tight text-ink">
             Admin access only
           </h1>
-          <p className="mt-3 text-sm leading-relaxed text-ink/60">
+          <p className="mt-3 text-sm leading-relaxed text-ink/70">
             This area is restricted to team administrators. If you believe you should have access,
             ask a team admin to update your role.
           </p>

@@ -13,7 +13,7 @@ export default function JourneyTimeline({ stages }) {
               aria-hidden="true"
             />
             <div className="flex flex-wrap items-baseline gap-3">
-              <span className="font-mono text-[10px] uppercase tracking-[0.24em] text-brand">
+              <span className="font-mono text-[10px] uppercase tracking-[0.24em] text-brand-ink">
                 Stage {String(index + 1).padStart(2, "0")}
               </span>
               {stage.stage_label ? (
@@ -25,7 +25,7 @@ export default function JourneyTimeline({ stages }) {
             <h3 className="mt-2 font-heading text-xl font-semibold uppercase tracking-tight text-ink md:text-2xl">
               {stage.title}
             </h3>
-            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink/60 md:text-base">{stage.description}</p>
+            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink/70 md:text-base">{stage.description}</p>
           </Reveal>
         ))}
       </ol>

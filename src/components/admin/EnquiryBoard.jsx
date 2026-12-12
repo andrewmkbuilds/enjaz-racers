@@ -64,10 +64,10 @@ function EnquiryCard({ record, entity, onChanged, title, meta, message }) {
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
           <h3 className="font-heading text-base font-semibold uppercase tracking-tight text-ink">{title}</h3>
-          <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.16em] text-ink/45">{meta}</p>
+          <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.16em] text-ink/70">{meta}</p>
         </div>
         <div className="flex items-center gap-2">
-          {saving ? <Loader2 className="h-3.5 w-3.5 animate-spin text-ink/40" /> : null}
+          {saving ? <Loader2 className="h-3.5 w-3.5 animate-spin text-ink/70" /> : null}
           <select
             value={status}
             onChange={(event) => updateStatus(event.target.value)}
@@ -83,7 +83,7 @@ function EnquiryCard({ record, entity, onChanged, title, meta, message }) {
           <button
             type="button"
             onClick={remove}
-            className="flex h-9 w-9 items-center justify-center border border-ink/15 text-ink/50 transition-colors hover:border-destructive hover:text-destructive"
+            className="flex h-9 w-9 items-center justify-center border border-ink/15 text-ink/70 transition-colors hover:border-destructive hover:text-destructive"
             aria-label="Delete enquiry"
           >
             <Trash2 className="h-3.5 w-3.5" />
@@ -112,11 +112,11 @@ export default function EnquiryBoard() {
 
       <TabsContent value="sponsorship" className="mt-6 space-y-3">
         {sponsors.loading ? (
-          <div className="flex justify-center py-12 text-ink/40">
+          <div className="flex justify-center py-12 text-ink/70">
             <Loader2 className="h-5 w-5 animate-spin" />
           </div>
         ) : sponsors.items.length === 0 ? (
-          <p className="border border-ink/10 bg-white p-6 text-sm text-ink/55">
+          <p className="border border-ink/10 bg-white p-6 text-sm text-ink/70">
             No sponsorship enquiries yet. Submissions from the partners page appear here.
           </p>
         ) : (
@@ -138,11 +138,11 @@ export default function EnquiryBoard() {
 
       <TabsContent value="contact" className="mt-6 space-y-3">
         {contacts.loading ? (
-          <div className="flex justify-center py-12 text-ink/40">
+          <div className="flex justify-center py-12 text-ink/70">
             <Loader2 className="h-5 w-5 animate-spin" />
           </div>
         ) : contacts.items.length === 0 ? (
-          <p className="border border-ink/10 bg-white p-6 text-sm text-ink/55">
+          <p className="border border-ink/10 bg-white p-6 text-sm text-ink/70">
             No contact messages yet. Submissions from the contact page appear here.
           </p>
         ) : (

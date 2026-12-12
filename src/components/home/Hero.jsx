@@ -142,7 +142,7 @@ export default function Hero({ content }) {
                 <span className="font-mono text-[9px] uppercase tracking-[0.3em] text-white/60">
                   Fig. 01 — Race chassis
                 </span>
-                <span className="font-mono text-[9px] uppercase tracking-[0.3em] text-signal/50">WebGL · Live</span>
+                <span className="font-mono text-[9px] uppercase tracking-[0.3em] text-signal/90">WebGL · Live</span>
               </div>
             </div>
           </div>

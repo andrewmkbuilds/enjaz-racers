@@ -138,7 +138,7 @@ export default function EntityManager({ entity, fields, titleField = "name", sub
   return (
     <div>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-ink/45">
+        <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-ink/70">
           {loading ? "Loading" : `${items.length} ${items.length === 1 ? "record" : "records"}`}
         </p>
         <button
@@ -153,7 +153,7 @@ export default function EntityManager({ entity, fields, titleField = "name", sub
 
       <div className="mt-4 border border-ink/10 bg-white">
         {loading ? (
-          <div className="flex items-center justify-center py-16 text-ink/40">
+          <div className="flex items-center justify-center py-16 text-ink/70">
             <Loader2 className="h-5 w-5 animate-spin" />
           </div>
         ) : items.length === 0 ? (
@@ -161,7 +161,7 @@ export default function EntityManager({ entity, fields, titleField = "name", sub
             <p className="font-heading text-lg font-semibold uppercase tracking-tight text-ink">
               {emptyTitle || "Nothing here yet"}
             </p>
-            <p className="mt-2 max-w-lg text-sm leading-relaxed text-ink/55">
+            <p className="mt-2 max-w-lg text-sm leading-relaxed text-ink/70">
               {emptyDescription || "Use the Add button to create the first record."}
             </p>
           </div>
@@ -174,7 +174,7 @@ export default function EntityManager({ entity, fields, titleField = "name", sub
                     {record[titleField] || "Untitled"}
                   </p>
                   {subtitleField ? (
-                    <p className="mt-0.5 truncate font-mono text-[10px] uppercase tracking-[0.18em] text-ink/45">
+                    <p className="mt-0.5 truncate font-mono text-[10px] uppercase tracking-[0.18em] text-ink/70">
                       {record[subtitleField]}
                     </p>
                   ) : null}
@@ -184,7 +184,7 @@ export default function EntityManager({ entity, fields, titleField = "name", sub
                   <span
                     className={cn(
                       "px-2 py-1 font-mono text-[9px] uppercase tracking-[0.16em]",
-                      record.published ? "bg-signal/15 text-ink" : "bg-ink/10 text-ink/50"
+                      record.published ? "bg-signal/15 text-ink" : "bg-ink/10 text-ink/70"
                     )}
                   >
                     {record.published ? "Published" : "Draft"}
@@ -195,7 +195,7 @@ export default function EntityManager({ entity, fields, titleField = "name", sub
                   <button
                     type="button"
                     onClick={() => openEdit(record)}
-                    className="flex h-9 w-9 items-center justify-center border border-ink/15 text-ink/60 transition-colors hover:border-ink hover:text-ink"
+                    className="flex h-9 w-9 items-center justify-center border border-ink/15 text-ink/70 transition-colors hover:border-ink hover:text-ink"
                     aria-label={`Edit ${record[titleField] || "record"}`}
                   >
                     <Pencil className="h-3.5 w-3.5" />
@@ -203,7 +203,7 @@ export default function EntityManager({ entity, fields, titleField = "name", sub
                   <button
                     type="button"
                     onClick={() => setDeleting(record)}
-                    className="flex h-9 w-9 items-center justify-center border border-ink/15 text-ink/60 transition-colors hover:border-destructive hover:text-destructive"
+                    className="flex h-9 w-9 items-center justify-center border border-ink/15 text-ink/70 transition-colors hover:border-destructive hover:text-destructive"
                     aria-label={`Delete ${record[titleField] || "record"}`}
                   >
                     <Trash2 className="h-3.5 w-3.5" />
@@ -226,9 +226,9 @@ export default function EntityManager({ entity, fields, titleField = "name", sub
           <form onSubmit={handleSave} className="space-y-4">
             {fields.map((field) => (
               <div key={field.name}>
-                <label className="font-mono text-[10px] uppercase tracking-[0.2em] text-ink/55">
+                <label className="font-mono text-[10px] uppercase tracking-[0.2em] text-ink/70">
                   {field.label}
-                  {field.required ? <span className="ml-1 text-brand">*</span> : null}
+                  {field.required ? <span className="ml-1 text-brand-ink">*</span> : null}
                 </label>
                 <div className="mt-2">
                   {field.type === "textarea" ? (
@@ -245,7 +245,7 @@ export default function EntityManager({ entity, fields, titleField = "name", sub
                         checked={Boolean(form[field.name])}
                         onCheckedChange={(checked) => setValue(field.name, checked)}
                       />
-                      <span className="text-sm text-ink/60">{form[field.name] ? "On" : "Off"}</span>
+                      <span className="text-sm text-ink/70">{form[field.name] ? "On" : "Off"}</span>
                     </div>
                   ) : field.type === "select" ? (
                     <select
@@ -279,7 +279,7 @@ export default function EntityManager({ entity, fields, titleField = "name", sub
                     />
                   )}
                 </div>
-                {field.hint ? <p className="mt-1 text-xs text-ink/40">{field.hint}</p> : null}
+                {field.hint ? <p className="mt-1 text-xs text-ink/70">{field.hint}</p> : null}
               </div>
             ))}
 
@@ -287,7 +287,7 @@ export default function EntityManager({ entity, fields, titleField = "name", sub
               <button
                 type="button"
                 onClick={() => setOpen(false)}
-                className="px-4 py-2.5 font-mono text-[10px] uppercase tracking-[0.18em] text-ink/60 hover:text-ink"
+                className="px-4 py-2.5 font-mono text-[10px] uppercase tracking-[0.18em] text-ink/70 hover:text-ink"
               >
                 Cancel
               </button>
@@ -309,14 +309,14 @@ export default function EntityManager({ entity, fields, titleField = "name", sub
           <DialogHeader>
             <DialogTitle className="font-heading text-lg uppercase tracking-tight">Delete record</DialogTitle>
           </DialogHeader>
-          <p className="text-sm leading-relaxed text-ink/60">
+          <p className="text-sm leading-relaxed text-ink/70">
             “{deleting?.[titleField] || "This record"}” will be permanently removed.
           </p>
           <div className="flex justify-end gap-2 pt-2">
             <button
               type="button"
               onClick={() => setDeleting(null)}
-              className="px-4 py-2.5 font-mono text-[10px] uppercase tracking-[0.18em] text-ink/60 hover:text-ink"
+              className="px-4 py-2.5 font-mono text-[10px] uppercase tracking-[0.18em] text-ink/70 hover:text-ink"
             >
               Cancel
             </button>

@@ -45,7 +45,7 @@ function ContactPage() {
               <h2 className="mt-6 font-heading text-[clamp(1.7rem,3.4vw,2.6rem)] font-semibold uppercase leading-[0.95] tracking-[-0.03em] text-ink">
                 Send a message
               </h2>
-              <p className="mt-4 max-w-lg text-sm leading-relaxed text-ink/60">
+              <p className="mt-4 max-w-lg text-sm leading-relaxed text-ink/70">
                 Choose a category so your message reaches the right part of the team.
               </p>
               <div className="mt-8">
@@ -59,7 +59,7 @@ function ContactPage() {
 
                 <ul className="mt-7 space-y-6">
                   <li className="flex gap-4">
-                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand" aria-hidden="true" />
+                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand-ink" aria-hidden="true" />
                     <div>
                       <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-ink/65">Base</p>
                       <p className="mt-1 text-sm text-ink/80">{content.location}</p>
@@ -68,12 +68,12 @@ function ContactPage() {
 
                   {content.contact_email ? (
                     <li className="flex gap-4">
-                      <Mail className="mt-0.5 h-4 w-4 shrink-0 text-brand" aria-hidden="true" />
+                      <Mail className="mt-0.5 h-4 w-4 shrink-0 text-brand-ink" aria-hidden="true" />
                       <div>
                         <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-ink/65">Email</p>
                         <a
                           href={`mailto:${content.contact_email}`}
-                          className="mt-1 block break-all text-sm text-ink/80 underline underline-offset-4 transition-colors hover:text-brand"
+                          className="mt-1 block break-all text-sm text-ink/80 underline underline-offset-4 transition-colors hover:text-brand-ink"
                         >
                           {content.contact_email}
                         </a>
@@ -83,12 +83,12 @@ function ContactPage() {
 
                   {content.contact_phone ? (
                     <li className="flex gap-4">
-                      <Phone className="mt-0.5 h-4 w-4 shrink-0 text-brand" aria-hidden="true" />
+                      <Phone className="mt-0.5 h-4 w-4 shrink-0 text-brand-ink" aria-hidden="true" />
                       <div>
                         <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-ink/65">Phone</p>
                         <a
                           href={`tel:${content.contact_phone}`}
-                          className="mt-1 block text-sm text-ink/80 underline underline-offset-4 transition-colors hover:text-brand"
+                          className="mt-1 block text-sm text-ink/80 underline underline-offset-4 transition-colors hover:text-brand-ink"
                         >
                           {content.contact_phone}
                         </a>

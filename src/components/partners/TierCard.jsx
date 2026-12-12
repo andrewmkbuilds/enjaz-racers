@@ -32,22 +32,22 @@ export default function TierCard({ tier, index }) {
 
         {tier.amount_label ? (
           <p className="mt-3 flex items-baseline gap-2 border-l-2 border-signal pl-3">
-            <span className="font-heading text-[1.65rem] font-semibold leading-none tracking-tight text-brand">
+            <span className="font-heading text-[1.65rem] font-semibold leading-none tracking-tight text-brand-ink">
               {tier.amount_label}
             </span>
-            <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-ink/60">package</span>
+            <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-ink/70">package</span>
           </p>
         ) : null}
 
         {tier.description ? (
-          <p className="mt-4 text-sm leading-relaxed text-ink/60">{tier.description}</p>
+          <p className="mt-4 text-sm leading-relaxed text-ink/70">{tier.description}</p>
         ) : null}
 
         {benefits.length > 0 ? (
           <ul className="mt-6 space-y-3 border-t border-ink/10 pt-5">
             {benefits.map((benefit) => (
               <li key={benefit} className="flex gap-3 text-sm leading-relaxed text-ink/70">
-                <Check className="mt-0.5 h-4 w-4 shrink-0 text-signal" aria-hidden="true" />
+                <Check className="mt-0.5 h-4 w-4 shrink-0 text-signal-ink" aria-hidden="true" />
                 <span>{benefit}</span>
               </li>
             ))}
@@ -75,7 +75,7 @@ export function PartnerLogo({ partner }) {
   const inner = (
     <div className="flex h-28 flex-col items-center justify-center gap-3 border border-ink/10 bg-white px-4 transition-colors duration-300 group-hover:border-brand">
       {content}
-      <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-ink/60">
+      <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-ink/70">
         {partner.tier ? `${partner.tier} partner` : "Partner"}
       </span>
     </div>

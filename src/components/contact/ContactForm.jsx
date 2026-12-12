@@ -65,14 +65,14 @@ export default function ContactForm() {
         <h3 className="mt-5 font-heading text-2xl font-semibold uppercase tracking-tight text-ink">
           Message sent
         </h3>
-        <p className="mt-3 max-w-md text-sm leading-relaxed text-ink/60">
+        <p className="mt-3 max-w-md text-sm leading-relaxed text-ink/70">
           Thank you for getting in touch. Your message is with the team and we will reply as soon as
           we can.
         </p>
         <button
           type="button"
           onClick={() => setStatus("idle")}
-          className="mt-6 font-mono text-[10px] uppercase tracking-[0.2em] text-brand underline underline-offset-4"
+          className="mt-6 font-mono text-[10px] uppercase tracking-[0.2em] text-brand-ink underline underline-offset-4"
         >
           Send another message
         </button>

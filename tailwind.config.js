@@ -15,7 +15,8 @@ export default {
   		colors: {
   			brand: {
   				DEFAULT: 'hsl(var(--brand))',
-  				foreground: 'hsl(var(--brand-foreground))'
+  				foreground: 'hsl(var(--brand-foreground))',
+  				ink: 'hsl(var(--brand-ink))'
   			},
   			ink: {
   				DEFAULT: 'hsl(var(--ink))',
@@ -26,7 +27,8 @@ export default {
   				foreground: 'hsl(var(--paper-foreground))'
   			},
   			signal: {
-  				DEFAULT: 'hsl(var(--signal))'
+  				DEFAULT: 'hsl(var(--signal))',
+  				ink: 'hsl(var(--signal-ink))'
   			},
   			background: 'hsl(var(--background))',
   			foreground: 'hsl(var(--foreground))',

@@ -34,7 +34,7 @@ export default function TeamTeaser() {
           <Reveal delay={80} className="lg:col-span-7 lg:order-1 lg:pr-12">
             <SectionLabel>The Team / 03</SectionLabel>
             <h2 className="mt-6 max-w-2xl font-heading text-[clamp(2rem,4.6vw,3.9rem)] font-semibold uppercase leading-[0.95] tracking-[-0.03em] text-ink">
-              One team. <span className="text-signal">One direction.</span>
+              One team. <span className="text-signal-ink">One direction.</span>
             </h2>
             <p className="mt-6 max-w-xl text-base leading-relaxed text-ink/70">
               Designers, engineers, manufacturers and managers working to the same brief. On a STEM

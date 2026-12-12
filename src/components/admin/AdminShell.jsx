@@ -30,12 +30,12 @@ export default function AdminShell({ title, description, children, actions }) {
           <div className="flex items-center gap-4">
             <Link
               to="/"
-              className="hidden items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-ink/55 transition-colors hover:text-ink sm:flex"
+              className="hidden items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-ink/70 transition-colors hover:text-ink sm:flex"
             >
               View site
               <ExternalLink className="h-3 w-3" />
             </Link>
-            <span className="hidden font-mono text-[10px] uppercase tracking-[0.18em] text-ink/40 md:block">
+            <span className="hidden font-mono text-[10px] uppercase tracking-[0.18em] text-ink/70 md:block">
               {user?.email}
             </span>
             <button
@@ -63,7 +63,7 @@ export default function AdminShell({ title, description, children, actions }) {
                       "block whitespace-nowrap border px-4 py-2.5 font-mono text-[10px] uppercase tracking-[0.16em] transition-colors",
                       active
                         ? "border-ink bg-ink text-white"
-                        : "border-ink/10 bg-white text-ink/60 hover:border-ink/30 hover:text-ink"
+                        : "border-ink/10 bg-white text-ink/70 hover:border-ink/30 hover:text-ink"
                     )}
                   >
                     {link.label}
@@ -81,7 +81,7 @@ export default function AdminShell({ title, description, children, actions }) {
                 {title}
               </h1>
               {description ? (
-                <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink/55">{description}</p>
+                <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink/70">{description}</p>
               ) : null}
             </div>
             {actions}

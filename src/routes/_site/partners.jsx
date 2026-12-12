@@ -57,13 +57,13 @@ function PartnersPage() {
           <div className="mt-12 grid gap-px bg-ink/10 sm:grid-cols-2 lg:grid-cols-3">
             {DEFAULT_WHY_PARTNER.map((item, index) => (
               <Reveal key={item.title} delay={index * 50} className="bg-paper p-7 md:p-8">
-                <span className="font-mono text-[10px] uppercase tracking-[0.24em] text-brand">
+                <span className="font-mono text-[10px] uppercase tracking-[0.24em] text-brand-ink">
                   0{index + 1}
                 </span>
                 <h3 className="mt-4 font-heading text-lg font-semibold uppercase tracking-tight text-ink">
                   {item.title}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-ink/60">{item.body}</p>
+                <p className="mt-2 text-sm leading-relaxed text-ink/70">{item.body}</p>
               </Reveal>
             ))}
           </div>
@@ -146,7 +146,7 @@ function PartnersPage() {
               <h2 className="mt-6 font-heading text-[clamp(1.9rem,4vw,3.2rem)] font-semibold uppercase leading-[0.95] tracking-[-0.03em]">
                 Start the conversation
               </h2>
-              <p className="mt-5 max-w-md text-base leading-relaxed text-white/60">
+              <p className="mt-5 max-w-md text-base leading-relaxed text-white/75">
                 Tell us about your organisation and what you would like from a partnership. We will
                 respond with the sponsorship proposal and the options that fit.
               </p>

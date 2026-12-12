@@ -106,7 +106,7 @@ export default function SiteNav() {
                 className="flex items-center justify-between border-b border-white/10 py-4 font-heading text-xl font-semibold uppercase tracking-tight text-white"
               >
                 {link.label}
-                <span aria-hidden="true" className="font-mono text-xs text-signal/50">
+                <span aria-hidden="true" className="font-mono text-xs text-signal/90">
                   ↗
                 </span>
               </Link>

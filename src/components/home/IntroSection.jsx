@@ -20,7 +20,7 @@ export default function IntroSection({ content }) {
           <div className="lg:col-span-6 lg:pt-16">
             <Reveal delay={80}>
               <p className="text-lg leading-relaxed text-ink/80">{content.intro_body}</p>
-              <p className="mt-5 text-base leading-relaxed text-ink/60">{content.intro_body_secondary}</p>
+              <p className="mt-5 text-base leading-relaxed text-ink/70">{content.intro_body_secondary}</p>
               <div className="mt-8">
                 <ActionLink to="/about" variant="outline">
                   About Enjaz
@@ -36,13 +36,13 @@ export default function IntroSection({ content }) {
         <div className="mt-16 grid gap-px border border-ink/10 bg-ink/10 sm:grid-cols-2 lg:grid-cols-4">
           {DEFAULT_VALUES.map((value, index) => (
             <Reveal key={value.title} delay={index * 60} className="bg-paper p-6 md:p-7">
-              <span className="font-mono text-[10px] uppercase tracking-[0.24em] text-brand">
+              <span className="font-mono text-[10px] uppercase tracking-[0.24em] text-brand-ink">
                 0{index + 1}
               </span>
               <h3 className="mt-4 font-heading text-lg font-semibold uppercase tracking-tight text-ink">
                 {value.title}
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-ink/60">{value.body}</p>
+              <p className="mt-2 text-sm leading-relaxed text-ink/70">{value.body}</p>
             </Reveal>
           ))}
         </div>

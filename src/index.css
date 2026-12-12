@@ -15,6 +15,9 @@
     --paper: 45 24% 93%;             /* #F4F2EB Warm Off-White */
     --paper-foreground: 207 74% 12%;
     --signal: 139 100% 42%;          /* #00D844 Racing Green */
+    /* Darkened accents for text on light surfaces (WCAG AA) */
+    --brand-ink: 21 90% 38%;         /* #B8470A */
+    --signal-ink: 150 100% 24%;      /* #007A3D */
 
     --background: 45 24% 93%;
     --foreground: 207 74% 12%;

@@ -63,7 +63,7 @@ export default function TeamProfile({ member, index }) {
       >
         <div>
           <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-            <span className="font-mono text-[11px] tracking-[0.24em] text-brand">
+            <span className="font-mono text-[11px] tracking-[0.24em] text-brand-ink">
               {String(index + 1).padStart(2, "0")}
             </span>
             <h3 className="font-heading text-[clamp(1.7rem,3.6vw,2.6rem)] font-semibold uppercase leading-[0.92] tracking-[-0.03em] text-ink">
@@ -76,14 +76,14 @@ export default function TeamProfile({ member, index }) {
           {member.bio ? (
             <p className="mt-5 max-w-2xl text-sm leading-relaxed text-ink/65">{member.bio}</p>
           ) : (
-            <p className="mt-5 max-w-2xl text-sm italic leading-relaxed text-ink/60">
+            <p className="mt-5 max-w-2xl text-sm italic leading-relaxed text-ink/70">
               Biography coming soon.
             </p>
           )}
         </div>
 
         <div className="flex items-center justify-between gap-4">
-          <span className="font-mono text-[9px] uppercase tracking-[0.26em] text-ink/60">
+          <span className="font-mono text-[9px] uppercase tracking-[0.26em] text-ink/70">
             Enjaz Racers · Roster
           </span>
           {(member.linkedin_url || member.instagram_url) && (
@@ -94,7 +94,7 @@ export default function TeamProfile({ member, index }) {
                   target="_blank"
                   rel="noreferrer noopener"
                   aria-label={`${member.name} on LinkedIn`}
-                  className="flex h-9 w-9 items-center justify-center border border-ink/15 text-ink/60 transition-colors hover:border-ink hover:text-ink"
+                  className="flex h-9 w-9 items-center justify-center border border-ink/15 text-ink/70 transition-colors hover:border-ink hover:text-ink"
                 >
                   <Linkedin className="h-3.5 w-3.5" />
                 </a>
@@ -105,7 +105,7 @@ export default function TeamProfile({ member, index }) {
                   target="_blank"
                   rel="noreferrer noopener"
                   aria-label={`${member.name} on Instagram`}
-                  className="flex h-9 w-9 items-center justify-center border border-ink/15 text-ink/60 transition-colors hover:border-ink hover:text-ink"
+                  className="flex h-9 w-9 items-center justify-center border border-ink/15 text-ink/70 transition-colors hover:border-ink hover:text-ink"
                 >
                   <Instagram className="h-3.5 w-3.5" />
                 </a>

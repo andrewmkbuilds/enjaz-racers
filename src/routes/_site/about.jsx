@@ -98,13 +98,13 @@ function AboutPage() {
           <div className="mt-12 grid gap-px bg-ink/10 sm:grid-cols-2">
             {DEFAULT_VALUES.map((value, index) => (
               <Reveal key={value.title} delay={index * 60} className="bg-paper p-7 md:p-9">
-                <span className="font-mono text-[10px] uppercase tracking-[0.24em] text-brand">
+                <span className="font-mono text-[10px] uppercase tracking-[0.24em] text-brand-ink">
                   0{index + 1}
                 </span>
                 <h3 className="mt-4 font-heading text-xl font-semibold uppercase tracking-tight text-ink">
                   {value.title}
                 </h3>
-                <p className="mt-3 text-sm leading-relaxed text-ink/60">{value.body}</p>
+                <p className="mt-3 text-sm leading-relaxed text-ink/70">{value.body}</p>
               </Reveal>
             ))}
           </div>
@@ -151,7 +151,7 @@ function AboutPage() {
               <h2 className="mt-6 font-heading text-[clamp(1.7rem,3.4vw,2.6rem)] font-semibold uppercase leading-[0.95] tracking-[-0.03em] text-ink">
                 From brief to grid
               </h2>
-              <p className="mt-5 text-sm leading-relaxed text-ink/60">
+              <p className="mt-5 text-sm leading-relaxed text-ink/70">
                 Our project runs in five stages. As the team progresses, this timeline is updated
                 with verified milestones only.
               </p>

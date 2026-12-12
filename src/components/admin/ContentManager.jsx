@@ -138,7 +138,7 @@ export default function ContentManager() {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center border border-ink/10 bg-white py-20 text-ink/40">
+      <div className="flex items-center justify-center border border-ink/10 bg-white py-20 text-ink/70">
         <Loader2 className="h-5 w-5 animate-spin" />
       </div>
     );
@@ -154,7 +154,7 @@ export default function ContentManager() {
           <div className="mt-5 grid gap-4 md:grid-cols-2">
             {group.fields.map((field) => (
               <div key={field.name} className={field.full ? "md:col-span-2" : ""}>
-                <label className="font-mono text-[10px] uppercase tracking-[0.2em] text-ink/55">
+                <label className="font-mono text-[10px] uppercase tracking-[0.2em] text-ink/70">
                   {field.label}
                 </label>
                 <div className="mt-2">
@@ -173,7 +173,7 @@ export default function ContentManager() {
                     />
                   )}
                 </div>
-                {field.hint ? <p className="mt-1 text-xs text-ink/40">{field.hint}</p> : null}
+                {field.hint ? <p className="mt-1 text-xs text-ink/70">{field.hint}</p> : null}
               </div>
             ))}
           </div>
@@ -196,7 +196,7 @@ export default function ContentManager() {
         </div>
 
         {socials.length === 0 ? (
-          <p className="mt-4 text-sm leading-relaxed text-ink/55">
+          <p className="mt-4 text-sm leading-relaxed text-ink/70">
             No social links published. Add only accounts that belong to the team.
           </p>
         ) : (
@@ -218,7 +218,7 @@ export default function ContentManager() {
                 <button
                   type="button"
                   onClick={() => setSocials((previous) => previous.filter((_, i) => i !== index))}
-                  className="flex h-[46px] w-[46px] items-center justify-center border border-ink/15 text-ink/50 transition-colors hover:border-destructive hover:text-destructive"
+                  className="flex h-[46px] w-[46px] items-center justify-center border border-ink/15 text-ink/70 transition-colors hover:border-destructive hover:text-destructive"
                   aria-label="Remove social link"
                 >
                   <Trash2 className="h-3.5 w-3.5" />
@@ -239,7 +239,7 @@ export default function ContentManager() {
           Save content
         </button>
         {message ? (
-          <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-ink/50">{message}</span>
+          <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-ink/70">{message}</span>
         ) : null}
       </div>
     </form>
