@@ -61,7 +61,7 @@ function EngineeringPage() {
                 the team, and is updated with verified work as the project progresses — not with
                 estimates or projections.
               </p>
-              <p className="mt-4 text-sm leading-relaxed text-ink/50">
+              <p className="mt-4 text-sm leading-relaxed text-ink/70">
                 Technical results, performance figures and test data are published only once they
                 have been measured by the team.
               </p>

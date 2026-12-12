@@ -11,7 +11,7 @@ export default function ClosingCta() {
           <h2 className="mt-5 font-heading text-[clamp(2.2rem,6vw,5rem)] font-semibold uppercase leading-[0.9] tracking-[-0.04em]">
             Be part of the grid.
           </h2>
-          <p className="mt-6 max-w-lg text-base leading-relaxed text-white/85 md:text-lg">
+          <p className="mt-6 max-w-lg text-base leading-relaxed text-white md:text-lg">
             Help us turn engineering ambition into racing performance.
           </p>
           <div className="mt-9 flex flex-wrap gap-3">

@@ -46,11 +46,11 @@ export default function PartnersTeaser() {
                     </h3>
                     <span className="font-mono text-[11px] tracking-[0.12em] text-brand">{tier.amount_label}</span>
                   </div>
-                  <p className="mt-3 text-sm leading-relaxed text-ink/55">{tier.tagline}</p>
+                  <p className="mt-3 text-sm leading-relaxed text-ink/70">{tier.tagline}</p>
                 </Reveal>
               ))}
             </ul>
-            <p className="mt-5 font-mono text-[10px] uppercase tracking-[0.2em] text-ink/40">
+            <p className="mt-5 font-mono text-[10px] uppercase tracking-[0.2em] text-ink/65">
               Starting amounts — packages are shaped around each partner
             </p>
           </div>

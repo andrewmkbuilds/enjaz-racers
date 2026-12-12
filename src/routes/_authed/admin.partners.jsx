@@ -40,7 +40,7 @@ function AdminPartners() {
       <div className="space-y-14">
         <section>
           <h2 className="font-heading text-lg font-semibold uppercase tracking-tight text-ink">Our partners</h2>
-          <p className="mt-1 text-sm text-ink/55">
+          <p className="mt-1 text-sm text-ink/70">
             Only add partners once the partnership is confirmed.
           </p>
           <div className="mt-5">
@@ -61,7 +61,7 @@ function AdminPartners() {
           <h2 className="font-heading text-lg font-semibold uppercase tracking-tight text-ink">
             Sponsorship packages
           </h2>
-          <p className="mt-1 text-sm text-ink/55">
+          <p className="mt-1 text-sm text-ink/70">
             These are the tiers shown to prospective partners. Amounts are starting points.
           </p>
           <div className="mt-5">

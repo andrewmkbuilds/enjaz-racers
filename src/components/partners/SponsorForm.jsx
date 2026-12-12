@@ -102,7 +102,7 @@ export default function SponsorForm() {
   return (
     <form onSubmit={handleSubmit} noValidate className="space-y-5">
       <div className="grid gap-5 sm:grid-cols-2">
-        <Field label="Company name" name="company_name" required error={errors.company_name}>
+        <Field label="Company name" name="company_name" required error={errors.company_name} tone="dark">
           <input
             id="company_name"
             value={form.company_name}
@@ -113,7 +113,7 @@ export default function SponsorForm() {
           />
         </Field>
 
-        <Field label="Contact person" name="contact_name" required error={errors.contact_name}>
+        <Field label="Contact person" name="contact_name" required error={errors.contact_name} tone="dark">
           <input
             id="contact_name"
             value={form.contact_name}
@@ -124,7 +124,7 @@ export default function SponsorForm() {
           />
         </Field>
 
-        <Field label="Email" name="email" required error={errors.email}>
+        <Field label="Email" name="email" required error={errors.email} tone="dark">
           <input
             id="email"
             type="email"
@@ -136,7 +136,7 @@ export default function SponsorForm() {
           />
         </Field>
 
-        <Field label="Phone" name="phone" error={errors.phone}>
+        <Field label="Phone" name="phone" error={errors.phone} tone="dark">
           <input
             id="phone"
             type="tel"
@@ -148,7 +148,7 @@ export default function SponsorForm() {
           />
         </Field>
 
-        <Field label="Company website" name="website" error={errors.website}>
+        <Field label="Company website" name="website" error={errors.website} tone="dark">
           <input
             id="website"
             value={form.website}
@@ -158,7 +158,7 @@ export default function SponsorForm() {
           />
         </Field>
 
-        <Field label="Proposed amount" name="amount" hint="optional">
+        <Field label="Proposed amount" name="amount" hint="optional" tone="dark">
           <input
             id="amount"
             value={form.amount}
@@ -169,7 +169,7 @@ export default function SponsorForm() {
         </Field>
       </div>
 
-      <Field label="Partnership interest" name="partnership_interest">
+      <Field label="Partnership interest" name="partnership_interest" tone="dark">
         <select
           id="partnership_interest"
           value={form.partnership_interest}
@@ -185,7 +185,7 @@ export default function SponsorForm() {
         </select>
       </Field>
 
-      <Field label="Message" name="message" required error={errors.message}>
+      <Field label="Message" name="message" required error={errors.message} tone="dark">
         <textarea
           id="message"
           rows={5}
@@ -196,7 +196,7 @@ export default function SponsorForm() {
         />
       </Field>
 
-      {submitError ? <p className="text-sm text-destructive">{submitError}</p> : null}
+      {submitError ? <p className="text-sm text-destructive-soft">{submitError}</p> : null}
 
       <button
         type="submit"
@@ -216,7 +216,7 @@ export default function SponsorForm() {
         )}
       </button>
 
-      <p className="text-xs leading-relaxed text-ink/45">
+      <p className="text-xs leading-relaxed text-white/65">
         Your details are stored so the team can respond to your enquiry. We do not share them with
         anyone else.
       </p>

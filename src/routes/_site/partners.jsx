@@ -80,7 +80,7 @@ function PartnersPage() {
               </h2>
             </Reveal>
             <Reveal delay={60}>
-              <p className="max-w-sm text-sm leading-relaxed text-ink/55">
+              <p className="max-w-sm text-sm leading-relaxed text-ink/70">
                 These are starting amounts, not fixed packages. Every partnership is shaped around
                 what the partner wants to achieve.
               </p>
@@ -153,13 +153,13 @@ function PartnersPage() {
 
               <dl className="mt-10 space-y-5 border-t border-white/15 pt-6">
                 <div>
-                  <dt className="font-mono text-[10px] uppercase tracking-[0.22em] text-white/40">
+                  <dt className="font-mono text-[10px] uppercase tracking-[0.22em] text-white/65">
                     Response
                   </dt>
                   <dd className="mt-1 text-sm text-white/70">Every enquiry is read by the team.</dd>
                 </div>
                 <div>
-                  <dt className="font-mono text-[10px] uppercase tracking-[0.22em] text-white/40">
+                  <dt className="font-mono text-[10px] uppercase tracking-[0.22em] text-white/65">
                     Flexibility
                   </dt>
                   <dd className="mt-1 text-sm text-white/70">
@@ -167,7 +167,7 @@ function PartnersPage() {
                   </dd>
                 </div>
                 <div>
-                  <dt className="font-mono text-[10px] uppercase tracking-[0.22em] text-white/40">
+                  <dt className="font-mono text-[10px] uppercase tracking-[0.22em] text-white/65">
                     Location
                   </dt>
                   <dd className="mt-1 text-sm text-white/70">Dubai, United Arab Emirates</dd>

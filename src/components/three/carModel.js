@@ -89,6 +89,7 @@ export function createCar({ wireframe = false } = {}) {
   box(0.86, 0.14, 0.5, m.carbon, [0, 0.18, -1.9]);
 
   // Wheels
+  const wheels = [];
   const wheel = (x, z, radius, width) => {
     const hub = new THREE.Group();
     const tire = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, width, 26), m.tire);
@@ -109,6 +110,7 @@ export function createCar({ wireframe = false } = {}) {
 
     hub.position.set(x, radius, z);
     group.add(hub);
+    wheels.push(hub);
     return hub;
   };
 
@@ -136,5 +138,5 @@ export function createCar({ wireframe = false } = {}) {
     });
   }
 
-  return { group, materials: m };
+  return { group, materials: m, wheels };
 }

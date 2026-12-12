@@ -4,6 +4,28 @@ import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment
 import { createCar } from "@/components/three/carModel";
 import { cn } from "@/lib/utils";
 
+// Scrolling asphalt texture: dashes along the direction of travel plus faint lane edges.
+const makeTrackTexture = () => {
+  const size = 128;
+  const canvas = document.createElement("canvas");
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext("2d");
+  ctx.fillStyle = "#070c11";
+  ctx.fillRect(0, 0, size, size);
+  ctx.fillStyle = "rgba(255,255,255,0.15)";
+  ctx.fillRect(size / 2 - 2, 0, 4, size * 0.44);
+  ctx.fillStyle = "rgba(255,255,255,0.08)";
+  ctx.fillRect(12, 0, 3, size);
+  ctx.fillRect(size - 15, 0, 3, size);
+
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.wrapS = THREE.RepeatWrapping;
+  texture.wrapT = THREE.RepeatWrapping;
+  texture.repeat.set(1, 6);
+  return texture;
+};
+
 export default function CarCanvas({ variant = "hero", className }) {
   const mountRef = useRef(null);
 
@@ -79,10 +101,12 @@ export default function CarCanvas({ variant = "hero", className }) {
     fill.position.set(-4, 3, -6);
     scene.add(fill);
 
+    let track = null;
     if (!wire) {
+      track = makeTrackTexture();
       const floor = new THREE.Mesh(
-        new THREE.CircleGeometry(9, 48),
-        new THREE.MeshStandardMaterial({ color: 0x060b0f, metalness: 0.6, roughness: 0.42 })
+        new THREE.CircleGeometry(9, 64),
+        new THREE.MeshStandardMaterial({ map: track, metalness: 0.55, roughness: 0.45 })
       );
       floor.rotation.x = -Math.PI / 2;
       floor.position.y = 0;
@@ -90,7 +114,7 @@ export default function CarCanvas({ variant = "hero", className }) {
       scene.add(floor);
     }
 
-    const { group, materials } = createCar({ wireframe: wire });
+    const { group, materials, wheels } = createCar({ wireframe: wire });
     scene.add(group);
 
     const pointer = { x: 0, y: 0 };
@@ -133,11 +157,21 @@ export default function CarCanvas({ variant = "hero", className }) {
         group.rotation.y = t * 0.34;
         group.rotation.x = Math.sin(t * 0.55) * 0.06;
       } else {
-        const targetY = -0.62 + pointer.x * 0.45 + Math.sin(t * 0.26) * 0.05;
+        // Cruising: a slow weave along the track, with the body leaning into it
+        // while the wheels turn and the asphalt scrolls underneath.
+        const cruise = t * 0.36;
+        const weave = Math.sin(cruise);
+        const targetY = -0.62 + pointer.x * 0.4 + weave * 0.12;
         group.rotation.y += (targetY - group.rotation.y) * 0.055;
         group.rotation.x += (-pointer.y * 0.05 - group.rotation.x) * 0.05;
-        group.position.y = Math.sin(t * 0.85) * 0.015;
-        camera.position.x += (pointer.x * 0.45 - camera.position.x) * 0.04;
+        group.rotation.z += (-weave * 0.035 - group.rotation.z) * 0.08;
+        group.position.x += (weave * 0.55 - group.position.x) * 0.06;
+        group.position.y = Math.sin(t * 2.6) * 0.012;
+        wheels.forEach((wheel) => {
+          wheel.rotation.x += 0.06;
+        });
+        if (track) track.offset.y = -t * 0.35;
+        camera.position.x += (pointer.x * 0.4 - weave * 0.2 - camera.position.x) * 0.04;
         camera.position.y += (1.45 - pointer.y * 0.16 - camera.position.y) * 0.04;
         camera.lookAt(0, 0.5, 0);
       }
@@ -164,6 +198,7 @@ export default function CarCanvas({ variant = "hero", className }) {
           if (wire && child.material) child.material.dispose();
         }
       });
+      if (track) track.dispose();
       envRT.dispose();
       pmrem.dispose();
       renderer.dispose();

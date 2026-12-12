@@ -2,7 +2,7 @@ import { cn } from "@/lib/utils";
 
 export default function SectionLabel({ children, tone = "light", className }) {
   const line = tone === "dark" ? "bg-white/25" : "bg-ink/20";
-  const text = tone === "dark" ? "text-white/60" : "text-ink/55";
+  const text = tone === "dark" ? "text-white/60" : "text-ink/70";
   return (
     <div className={cn("flex items-center gap-2.5", className)}>
       <span className="h-px w-4 bg-signal" aria-hidden="true" />

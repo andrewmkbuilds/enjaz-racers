@@ -38,7 +38,7 @@ export default function TeamProfile({ member, index }) {
             <span className="font-heading text-5xl font-semibold uppercase tracking-tight text-white/15">
               {initials(member.name)}
             </span>
-            <span className="font-mono text-[9px] uppercase tracking-[0.3em] text-white/25">
+            <span className="font-mono text-[9px] uppercase tracking-[0.3em] text-white/60">
               {member.role}
             </span>
           </div>
@@ -70,20 +70,20 @@ export default function TeamProfile({ member, index }) {
               {member.name}
             </h3>
           </div>
-          <p className="mt-3 font-mono text-[10px] uppercase leading-relaxed tracking-[0.2em] text-ink/55">
+          <p className="mt-3 font-mono text-[10px] uppercase leading-relaxed tracking-[0.2em] text-ink/70">
             {member.role}
           </p>
           {member.bio ? (
             <p className="mt-5 max-w-2xl text-sm leading-relaxed text-ink/65">{member.bio}</p>
           ) : (
-            <p className="mt-5 max-w-2xl text-sm italic leading-relaxed text-ink/35">
+            <p className="mt-5 max-w-2xl text-sm italic leading-relaxed text-ink/60">
               Biography coming soon.
             </p>
           )}
         </div>
 
         <div className="flex items-center justify-between gap-4">
-          <span className="font-mono text-[9px] uppercase tracking-[0.26em] text-ink/35">
+          <span className="font-mono text-[9px] uppercase tracking-[0.26em] text-ink/60">
             Enjaz Racers · Roster
           </span>
           {(member.linkedin_url || member.instagram_url) && (

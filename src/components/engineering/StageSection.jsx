@@ -49,7 +49,7 @@ export default function StageSection({ stage, index }) {
             </h2>
             <p className="mt-5 text-base leading-relaxed text-ink/75">{stage.summary}</p>
             {stage.body ? (
-              <p className="mt-4 whitespace-pre-line text-sm leading-relaxed text-ink/55">{stage.body}</p>
+              <p className="mt-4 whitespace-pre-line text-sm leading-relaxed text-ink/70">{stage.body}</p>
             ) : null}
           </Reveal>
         </div>

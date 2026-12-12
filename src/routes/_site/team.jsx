@@ -54,7 +54,7 @@ function TeamPage() {
               </h2>
             </Reveal>
             <Reveal delay={60}>
-              <p className="max-w-sm text-sm leading-relaxed text-ink/55">
+              <p className="max-w-sm text-sm leading-relaxed text-ink/70">
                 Profiles are published only once verified by the team. Each member owns a real
                 deliverable within the project.
               </p>
@@ -109,7 +109,7 @@ function TeamPage() {
                   0{index + 1}
                 </span>
                 <h3 className="mt-4 font-heading text-lg font-semibold uppercase tracking-tight">{item.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-white/55">{item.body}</p>
+                <p className="mt-2 text-sm leading-relaxed text-white/70">{item.body}</p>
               </Reveal>
             ))}
           </div>

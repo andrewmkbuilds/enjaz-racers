@@ -12,7 +12,7 @@ function AdminLayout() {
   if (isLoadingAuth) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-paper">
-        <span className="font-mono text-[10px] uppercase tracking-[0.24em] text-ink/40">Checking access</span>
+        <span className="font-mono text-[10px] uppercase tracking-[0.24em] text-ink/65">Checking access</span>
       </div>
     );
   }

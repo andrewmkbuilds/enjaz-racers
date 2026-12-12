@@ -11,7 +11,7 @@ export function NotFound({ children }) {
 
       <div className="relative">
         <img src={LOGO_ROUND} alt="Enjaz Racers" className="mx-auto h-14 w-14" width="56" height="56" />
-        <p className="mt-8 font-mono text-[10px] uppercase tracking-[0.3em] text-white/45">Error 404</p>
+        <p className="mt-8 font-mono text-[10px] uppercase tracking-[0.3em] text-white/65">Error 404</p>
         <h1 className="mt-4 font-heading text-[clamp(2.5rem,9vw,6rem)] font-semibold uppercase leading-[0.9] tracking-[-0.04em]">
           Off the track
         </h1>

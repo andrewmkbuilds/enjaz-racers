@@ -61,7 +61,7 @@ function ContactPage() {
                   <li className="flex gap-4">
                     <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand" aria-hidden="true" />
                     <div>
-                      <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-ink/40">Base</p>
+                      <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-ink/65">Base</p>
                       <p className="mt-1 text-sm text-ink/80">{content.location}</p>
                     </div>
                   </li>
@@ -70,7 +70,7 @@ function ContactPage() {
                     <li className="flex gap-4">
                       <Mail className="mt-0.5 h-4 w-4 shrink-0 text-brand" aria-hidden="true" />
                       <div>
-                        <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-ink/40">Email</p>
+                        <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-ink/65">Email</p>
                         <a
                           href={`mailto:${content.contact_email}`}
                           className="mt-1 block break-all text-sm text-ink/80 underline underline-offset-4 transition-colors hover:text-brand"
@@ -85,7 +85,7 @@ function ContactPage() {
                     <li className="flex gap-4">
                       <Phone className="mt-0.5 h-4 w-4 shrink-0 text-brand" aria-hidden="true" />
                       <div>
-                        <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-ink/40">Phone</p>
+                        <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-ink/65">Phone</p>
                         <a
                           href={`tel:${content.contact_phone}`}
                           className="mt-1 block text-sm text-ink/80 underline underline-offset-4 transition-colors hover:text-brand"
@@ -99,7 +99,7 @@ function ContactPage() {
 
                 {socials.length > 0 ? (
                   <div className="mt-8 border-t border-ink/10 pt-6">
-                    <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-ink/40">Follow</p>
+                    <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-ink/65">Follow</p>
                     <ul className="mt-4 flex flex-wrap gap-2">
                       {socials.map((social) => (
                         <li key={social.url}>
@@ -118,8 +118,8 @@ function ContactPage() {
                   </div>
                 ) : (
                   <div className="mt-8 border-t border-ink/10 pt-6">
-                    <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-ink/40">Follow</p>
-                    <p className="mt-3 text-sm leading-relaxed text-ink/55">
+                    <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-ink/65">Follow</p>
+                    <p className="mt-3 text-sm leading-relaxed text-ink/70">
                       Team social channels are published here once confirmed.
                     </p>
                   </div>

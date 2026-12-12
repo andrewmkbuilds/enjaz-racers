@@ -29,7 +29,7 @@ export default function SiteFooter({ content }) {
             <p className="mt-6 max-w-sm text-sm leading-relaxed text-white/60">{content?.footer_description}</p>
 
             <div className="mt-8">
-              <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-white/40">
+              <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-white/65">
                 <span className="mr-2 inline-block h-1 w-1 bg-signal align-middle" aria-hidden="true" />
                 Sponsorship
               </p>
@@ -45,7 +45,7 @@ export default function SiteFooter({ content }) {
           </div>
 
           <div className="lg:col-span-2">
-            <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-white/40">
+            <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-white/65">
               <span className="mr-2 inline-block h-1 w-1 bg-signal align-middle" aria-hidden="true" />
               Navigate
             </p>
@@ -64,7 +64,7 @@ export default function SiteFooter({ content }) {
           </div>
 
           <div className="lg:col-span-2">
-            <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-white/40">
+            <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-white/65">
               <span className="mr-2 inline-block h-1 w-1 bg-signal align-middle" aria-hidden="true" />
               Engineering
             </p>
@@ -83,7 +83,7 @@ export default function SiteFooter({ content }) {
           </div>
 
           <div className="lg:col-span-3">
-            <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-white/40">
+            <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-white/65">
               <span className="mr-2 inline-block h-1 w-1 bg-signal align-middle" aria-hidden="true" />
               Contact
             </p>
@@ -112,7 +112,7 @@ export default function SiteFooter({ content }) {
                       href={social.url}
                       target="_blank"
                       rel="noreferrer noopener"
-                      className="flex items-center gap-1 border border-white/20 px-3 py-2 font-mono text-[10px] uppercase tracking-[0.14em] text-white/70 transition-colors hover:border-signal hover:text-signal"
+                      className="flex items-center gap-1 border border-white/40 px-3 py-2 font-mono text-[10px] uppercase tracking-[0.14em] text-white/70 transition-colors hover:border-signal hover:text-signal"
                     >
                       {social.platform}
                       <ArrowUpRight className="h-3 w-3" />
@@ -125,10 +125,10 @@ export default function SiteFooter({ content }) {
         </div>
 
         <div className="mt-14 flex flex-col gap-4 border-t border-white/10 pt-6 md:flex-row md:items-center md:justify-between">
-          <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/40">
+          <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/65">
             © {year} Enjaz Racers. All rights reserved.
           </p>
-          <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/40">
+          <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/65">
             Dubai · United Arab Emirates · STEM Racing
           </p>
         </div>

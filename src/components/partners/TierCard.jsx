@@ -16,7 +16,7 @@ export default function TierCard({ tier, index }) {
         )}
       >
         <div className="flex items-start justify-between gap-3">
-          <span className="font-mono text-[10px] uppercase tracking-[0.24em] text-ink/40">
+          <span className="font-mono text-[10px] uppercase tracking-[0.24em] text-ink/65">
             Tier {String(index + 1).padStart(2, "0")}
           </span>
           {featured ? (
@@ -35,7 +35,7 @@ export default function TierCard({ tier, index }) {
             <span className="font-heading text-[1.65rem] font-semibold leading-none tracking-tight text-brand">
               {tier.amount_label}
             </span>
-            <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-ink/35">package</span>
+            <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-ink/60">package</span>
           </p>
         ) : null}
 
@@ -75,7 +75,7 @@ export function PartnerLogo({ partner }) {
   const inner = (
     <div className="flex h-28 flex-col items-center justify-center gap-3 border border-ink/10 bg-white px-4 transition-colors duration-300 group-hover:border-brand">
       {content}
-      <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-ink/35">
+      <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-ink/60">
         {partner.tier ? `${partner.tier} partner` : "Partner"}
       </span>
     </div>

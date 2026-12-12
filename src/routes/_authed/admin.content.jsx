@@ -28,7 +28,7 @@ function AdminContent() {
           <h2 className="font-heading text-lg font-semibold uppercase tracking-tight text-ink">
             Journey timeline
           </h2>
-          <p className="mt-1 text-sm text-ink/55">
+          <p className="mt-1 text-sm text-ink/70">
             The stages shown on the about page. Add dated entries only for verified milestones.
           </p>
           <div className="mt-5">

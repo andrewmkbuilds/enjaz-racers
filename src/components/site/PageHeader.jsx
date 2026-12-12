@@ -69,7 +69,7 @@ export default function PageHeader({ eyebrow, title, description, image = IMAGES
         {meta ? (
           <div className="mt-10 flex flex-wrap gap-x-10 gap-y-3 border-t border-white/15 pt-5">
             {meta.map((item) => (
-              <span key={item} className="font-mono text-[10px] uppercase tracking-[0.22em] text-white/45">
+              <span key={item} className="font-mono text-[10px] uppercase tracking-[0.22em] text-white/65">
                 {item}
               </span>
             ))}

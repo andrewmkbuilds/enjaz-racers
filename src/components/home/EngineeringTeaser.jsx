@@ -70,7 +70,7 @@ export default function EngineeringTeaser() {
                     <h3 className="font-heading text-base font-semibold uppercase tracking-tight">
                       {stage.title}
                     </h3>
-                    <p className="mt-1 text-sm leading-relaxed text-white/55">{stage.summary}</p>
+                    <p className="mt-1 text-sm leading-relaxed text-white/70">{stage.summary}</p>
                   </div>
                 </Reveal>
               ))}

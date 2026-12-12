@@ -34,7 +34,7 @@ export default function PhotoGallery() {
           </h2>
           <div className="mt-8 border border-dashed border-white/20 p-10 text-center">
             <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-brand">Gallery empty</p>
-            <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-white/50">
+            <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-white/70">
               Add photos from Dashboard → Gallery. Published photos appear here in a full-width layout.
             </p>
           </div>
@@ -56,7 +56,7 @@ export default function PhotoGallery() {
             </h2>
           </Reveal>
           <Reveal delay={60}>
-            <p className="max-w-sm text-sm leading-relaxed text-white/50">
+            <p className="max-w-sm text-sm leading-relaxed text-white/70">
               From the workshop bench to the start line. Every frame comes from our own build and our
               race weekends.
             </p>

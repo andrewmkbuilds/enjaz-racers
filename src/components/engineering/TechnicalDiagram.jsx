@@ -46,7 +46,7 @@ export default function TechnicalDiagram() {
   return (
     <div className="flex h-full flex-col border border-white/12 bg-white/[0.02] p-5 md:p-7">
       <div className="flex items-center justify-between">
-        <span className="font-mono text-[10px] uppercase tracking-[0.26em] text-white/45">
+        <span className="font-mono text-[10px] uppercase tracking-[0.26em] text-white/65">
           Technical map / top view
         </span>
         <span className="flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.22em] text-signal/70">
@@ -128,7 +128,7 @@ export default function TechnicalDiagram() {
               <span
                 className={cn(
                   "absolute left-1/2 top-full mt-1 -translate-x-1/2 whitespace-nowrap font-mono text-[8px] uppercase tracking-[0.18em] transition-colors",
-                  isActive ? "text-brand" : "text-white/35"
+                  isActive ? "text-brand" : "text-white/60"
                 )}
               >
                 {spot.code}

@@ -43,7 +43,7 @@ export default function EngineeringLab() {
           <Reveal delay={80} className="lg:col-span-5">
             <div className="relative flex h-full min-h-[340px] flex-col overflow-hidden border border-white/12 bg-white/[0.02]">
               <div className="flex items-center justify-between border-b border-white/10 px-5 py-3">
-                <span className="font-mono text-[10px] uppercase tracking-[0.26em] text-white/45">
+                <span className="font-mono text-[10px] uppercase tracking-[0.26em] text-white/65">
                   Digital twin
                 </span>
                 <span className="font-mono text-[9px] uppercase tracking-[0.22em] text-signal/70">
@@ -60,10 +60,10 @@ export default function EngineeringLab() {
                 </ClientOnly>
               </div>
               <div className="flex items-center justify-between border-t border-white/10 px-5 py-3">
-                <span className="font-mono text-[9px] uppercase tracking-[0.22em] text-white/35">
+                <span className="font-mono text-[9px] uppercase tracking-[0.22em] text-white/60">
                   Chassis assembly
                 </span>
-                <span className="font-mono text-[9px] uppercase tracking-[0.22em] text-white/35">
+                <span className="font-mono text-[9px] uppercase tracking-[0.22em] text-white/60">
                   Rotating
                 </span>
               </div>

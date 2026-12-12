@@ -139,7 +139,7 @@ export default function Hero({ content }) {
               </div>
 
               <div className="mt-6 flex items-center justify-between gap-3 px-2">
-                <span className="font-mono text-[9px] uppercase tracking-[0.3em] text-white/25">
+                <span className="font-mono text-[9px] uppercase tracking-[0.3em] text-white/60">
                   Fig. 01 — Race chassis
                 </span>
                 <span className="font-mono text-[9px] uppercase tracking-[0.3em] text-signal/50">WebGL · Live</span>
@@ -149,10 +149,10 @@ export default function Hero({ content }) {
         </div>
 
         <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4 border-t border-white/15 pt-5">
-          <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-white/45">
+          <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-white/65">
             {content.hero_meta_left}
           </span>
-          <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-white/45">
+          <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-white/65">
             {content.hero_meta_right}
           </span>
           <span className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.22em] text-signal/85">
@@ -170,7 +170,7 @@ export default function Hero({ content }) {
       </div>
 
       <div className="relative mx-auto mt-8 flex w-full max-w-[1400px] items-center justify-center gap-3 px-5 md:px-8">
-        <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-white/35">Scroll</span>
+        <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-white/65">Scroll</span>
         <span className="relative h-9 w-px overflow-hidden bg-white/15" aria-hidden="true">
           <span className="absolute inset-x-0 top-0 h-3 animate-scroll-cue bg-signal" />
         </span>

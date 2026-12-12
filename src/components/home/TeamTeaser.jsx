@@ -40,7 +40,7 @@ export default function TeamTeaser() {
               Designers, engineers, manufacturers and managers working to the same brief. On a STEM
               racing team the car is the output, but the team is the project.
             </p>
-            <p className="mt-4 max-w-xl text-base leading-relaxed text-ink/55">
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-ink/70">
               Every role carries real responsibility. Every decision is made together and owned
               individually.
             </p>

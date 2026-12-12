@@ -17,7 +17,7 @@ export default function JourneyTimeline({ stages }) {
                 Stage {String(index + 1).padStart(2, "0")}
               </span>
               {stage.stage_label ? (
-                <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-ink/40">
+                <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-ink/65">
                   {stage.stage_label}
                 </span>
               ) : null}
