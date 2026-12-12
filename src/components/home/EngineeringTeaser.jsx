@@ -1,6 +1,7 @@
 import { Image } from "@/components/ui/image";
 import Reveal from "@/components/site/Reveal";
 import SectionLabel from "@/components/site/SectionLabel";
+import Parallax from "@/components/motion/Parallax";
 import ActionLink from "@/components/site/ActionLink";
 import { IMAGES } from "@/lib/brand";
 import { useCollection } from "@/hooks/useCollection";
@@ -44,12 +45,14 @@ export default function EngineeringTeaser() {
         <div className="mt-14 grid gap-6 lg:grid-cols-12">
           <Reveal className="lg:col-span-7">
             <div className="relative overflow-hidden">
-              <Image
-                src={IMAGES.cad}
-                alt="Digital design model of a racing car body"
-                className="aspect-[16/11] w-full"
-                fittingType="fill"
-              />
+              <Parallax speed={14}>
+                <Image
+                  src={IMAGES.cad}
+                  alt="Digital design model of a racing car body"
+                  className="aspect-[16/11] w-full scale-[1.12]"
+                  fittingType="fill"
+                />
+              </Parallax>
               <span className="absolute left-0 top-0 border-l-2 border-signal bg-brand px-3 py-2 font-mono text-[10px] uppercase tracking-[0.2em] text-white">
                 Digital design
               </span>

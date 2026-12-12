@@ -1,5 +1,6 @@
 import { Image } from "@/components/ui/image";
 import Reveal from "@/components/site/Reveal";
+import Parallax from "@/components/motion/Parallax";
 import { cn } from "@/lib/utils";
 
 export default function StageSection({ stage, index }) {
@@ -12,13 +13,15 @@ export default function StageSection({ stage, index }) {
         <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
           <Reveal className={cn("lg:col-span-6", reversed ? "lg:order-2" : "lg:order-1")}>
             {stage.image_url ? (
-              <div className="relative">
-                <Image
-                  src={stage.image_url}
-                  alt={stage.title}
-                  className="aspect-[4/3] w-full"
-                  fittingType="fill"
-                />
+              <div className="relative overflow-hidden">
+                <Parallax speed={12}>
+                  <Image
+                    src={stage.image_url}
+                    alt={stage.title}
+                    className="aspect-[4/3] w-full scale-[1.1]"
+                    fittingType="fill"
+                  />
+                </Parallax>
                 <span className="absolute left-0 top-0 border-l-2 border-signal bg-ink px-3 py-2 font-mono text-[10px] uppercase tracking-[0.2em] text-white">
                   Stage {stage.stage || String(index + 1).padStart(2, "0")}
                 </span>

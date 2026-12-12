@@ -3,6 +3,7 @@ import PageHeader from "@/components/site/PageHeader";
 import Reveal from "@/components/site/Reveal";
 import SectionLabel from "@/components/site/SectionLabel";
 import StageSection from "@/components/engineering/StageSection";
+import EngineeringLab from "@/components/engineering/EngineeringLab";
 import ClosingCta from "@/components/home/ClosingCta";
 import Marquee from "@/components/site/Marquee";
 import { useCollection } from "@/hooks/useCollection";
@@ -68,6 +69,8 @@ function EngineeringPage() {
           </div>
         </div>
       </section>
+
+      <EngineeringLab />
 
       {loading ? (
         <div className="mx-auto max-w-[1400px] px-5 py-16 md:px-8">

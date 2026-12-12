@@ -140,10 +140,12 @@ export const DEFAULT_TIERS = [
     description:
       "The highest level of association with Enjaz Racers, carried across the car, the kit, the pit and every piece of communication we produce.",
     benefits: [
-      "Primary logo placement on the car and team kit",
-      "Named as Title Partner in all team communication",
-      "Co-branded launch and progress content",
-      "Direct access to the team and project updates",
+      "Lead branding on the car, team kit and pit display",
+      "Title Partner credit in every team announcement",
+      "Co-branded launch film and season content package",
+      "Named engineering update from the team each build cycle",
+      "Logo on race-day transport and paddock kit",
+      "Direct line to the team principal and an end-of-season debrief",
     ],
     featured: true,
   },
@@ -154,10 +156,11 @@ export const DEFAULT_TIERS = [
     description:
       "Prominent, consistent visibility across the season with a clear association to engineering and STEM education.",
     benefits: [
-      "Prominent logo placement on the car",
-      "Logo on team kit and pit display",
-      "Mention in team announcements",
-      "Season progress updates",
+      "Prominent logo placement on the car bodywork",
+      "Logo on team kit and the pit display",
+      "Named credit in team announcements and race reports",
+      "Quarterly engineering progress update",
+      "Invitation to the end-of-season showcase",
     ],
     featured: false,
   },
@@ -169,8 +172,9 @@ export const DEFAULT_TIERS = [
       "Support the engineering directly and be recognised as part of the team's development programme.",
     benefits: [
       "Logo on the car and team materials",
-      "Recognition on the partners page",
-      "Season progress updates",
+      "Recognition on the partners page and in race reports",
+      "Season progress updates from the team",
+      "Invitation to the end-of-season showcase",
     ],
     featured: false,
   },
@@ -183,6 +187,7 @@ export const DEFAULT_TIERS = [
     benefits: [
       "Name and logo on the partners page",
       "Recognition in team communication",
+      "Season summary at the end of the build",
     ],
     featured: false,
   },

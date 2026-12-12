@@ -1,6 +1,7 @@
 import { Image } from "@/components/ui/image";
 import Reveal from "@/components/site/Reveal";
 import SectionLabel from "@/components/site/SectionLabel";
+import Parallax from "@/components/motion/Parallax";
 import ActionLink from "@/components/site/ActionLink";
 import { IMAGES } from "@/lib/brand";
 
@@ -11,12 +12,16 @@ export default function TeamTeaser() {
         <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
           <Reveal className="lg:col-span-5 lg:order-2">
             <div className="relative">
-              <Image
-                src={IMAGES.workshop}
-                alt="Engineering team reviewing a racing car in a workshop"
-                className="aspect-[4/5] w-full"
-                fittingType="fill"
-              />
+              <div className="overflow-hidden">
+                <Parallax speed={16}>
+                  <Image
+                    src={IMAGES.workshop}
+                    alt="Engineering team reviewing a racing car in a workshop"
+                    className="aspect-[4/5] w-full scale-[1.12]"
+                    fittingType="fill"
+                  />
+                </Parallax>
+              </div>
               <div className="absolute -bottom-5 -left-5 hidden bg-brand px-6 py-4 sm:block">
                 <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/80">Team</p>
                 <p className="font-heading text-lg font-semibold uppercase tracking-tight text-white">

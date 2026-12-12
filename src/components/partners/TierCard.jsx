@@ -1,5 +1,6 @@
 import { Image } from "@/components/ui/image";
 import { Check } from "lucide-react";
+import TiltCard from "@/components/motion/TiltCard";
 import { cn } from "@/lib/utils";
 
 export default function TierCard({ tier, index }) {
@@ -7,43 +8,53 @@ export default function TierCard({ tier, index }) {
   const benefits = Array.isArray(tier.benefits) ? tier.benefits : [];
 
   return (
-    <article
-      className={cn(
-        "flex h-full flex-col border p-7",
-        featured ? "border-brand bg-white shadow-[0_0_0_1px_rgba(255,105,0,0.35)]" : "border-ink/12 bg-white"
-      )}
-    >
-      <div className="flex items-start justify-between gap-3">
-        <span className="font-mono text-[10px] uppercase tracking-[0.24em] text-ink/40">
-          Tier {String(index + 1).padStart(2, "0")}
-        </span>
-        {featured ? (
-          <span className="bg-brand px-2 py-1 font-mono text-[9px] uppercase tracking-[0.16em] text-white">
-            Lead
+    <TiltCard className="h-full">
+      <article
+        className={cn(
+          "flex h-full flex-col border p-7",
+          featured ? "border-brand bg-white shadow-[0_0_0_1px_rgba(255,105,0,0.35)]" : "border-ink/12 bg-white"
+        )}
+      >
+        <div className="flex items-start justify-between gap-3">
+          <span className="font-mono text-[10px] uppercase tracking-[0.24em] text-ink/40">
+            Tier {String(index + 1).padStart(2, "0")}
           </span>
+          {featured ? (
+            <span className="bg-brand px-2 py-1 font-mono text-[9px] uppercase tracking-[0.16em] text-white">
+              Lead
+            </span>
+          ) : null}
+        </div>
+
+        <h3 className="mt-5 font-heading text-xl font-semibold uppercase leading-tight tracking-tight text-ink">
+          {tier.name}
+        </h3>
+
+        {tier.amount_label ? (
+          <p className="mt-3 flex items-baseline gap-2 border-l-2 border-signal pl-3">
+            <span className="font-heading text-[1.65rem] font-semibold leading-none tracking-tight text-brand">
+              {tier.amount_label}
+            </span>
+            <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-ink/35">package</span>
+          </p>
         ) : null}
-      </div>
 
-      <h3 className="mt-5 font-heading text-xl font-semibold uppercase leading-tight tracking-tight text-ink">
-        {tier.name}
-      </h3>
-      <p className="mt-2 font-mono text-sm tracking-[0.06em] text-brand">{tier.amount_label}</p>
+        {tier.description ? (
+          <p className="mt-4 text-sm leading-relaxed text-ink/60">{tier.description}</p>
+        ) : null}
 
-      {tier.description ? (
-        <p className="mt-4 text-sm leading-relaxed text-ink/60">{tier.description}</p>
-      ) : null}
-
-      {benefits.length > 0 ? (
-        <ul className="mt-6 space-y-3 border-t border-ink/10 pt-5">
-          {benefits.map((benefit) => (
-            <li key={benefit} className="flex gap-3 text-sm leading-relaxed text-ink/70">
-              <Check className="mt-0.5 h-4 w-4 shrink-0 text-signal" aria-hidden="true" />
-              <span>{benefit}</span>
-            </li>
-          ))}
-        </ul>
-      ) : null}
-    </article>
+        {benefits.length > 0 ? (
+          <ul className="mt-6 space-y-3 border-t border-ink/10 pt-5">
+            {benefits.map((benefit) => (
+              <li key={benefit} className="flex gap-3 text-sm leading-relaxed text-ink/70">
+                <Check className="mt-0.5 h-4 w-4 shrink-0 text-signal" aria-hidden="true" />
+                <span>{benefit}</span>
+              </li>
+            ))}
+          </ul>
+        ) : null}
+      </article>
+    </TiltCard>
   );
 }
 

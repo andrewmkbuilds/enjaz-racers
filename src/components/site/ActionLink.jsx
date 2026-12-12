@@ -1,3 +1,4 @@
+import { useRef } from "react";
 import { Link } from "@tanstack/react-router";
 import { cn } from "@/lib/utils";
 
@@ -9,22 +10,41 @@ const VARIANTS = {
 };
 
 export default function ActionLink({ to, href, variant = "primary", className, children, ...rest }) {
-  const classes = cn(
-    "group inline-flex items-center justify-center gap-3 px-7 py-4 font-mono text-[11px] uppercase tracking-[0.2em] transition-colors duration-200",
-    VARIANTS[variant] || VARIANTS.primary,
-    className
-  );
+  const ref = useRef(null);
+
+  const handleMove = (event) => {
+    const el = ref.current;
+    if (!el || event.pointerType !== "mouse") return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const rect = el.getBoundingClientRect();
+    const x = (event.clientX - rect.left - rect.width / 2) / (rect.width / 2);
+    const y = (event.clientY - rect.top - rect.height / 2) / (rect.height / 2);
+    el.style.transform = `translate3d(${(x * 7).toFixed(2)}px, ${(y * 5).toFixed(2)}px, 0)`;
+  };
+
+  const handleLeave = () => {
+    if (ref.current) ref.current.style.transform = "";
+  };
+
+  const shared = {
+    ref,
+    onPointerMove: handleMove,
+    onPointerLeave: handleLeave,
+    className: cn(
+      "group relative inline-flex items-center justify-center gap-3 px-7 py-4 font-mono text-[11px] uppercase tracking-[0.2em] will-change-transform transition-[transform,background-color,border-color,color,box-shadow] duration-300 ease-out",
+      VARIANTS[variant] || VARIANTS.primary,
+      className
+    ),
+    ...rest,
+  };
 
   if (href) {
-    return (
-      <a href={href} className={classes} {...rest}>
-        {children}
-      </a>
-    );
+    return <a href={href} {...shared}>{children}</a>;
   }
 
   return (
-    <Link to={to} className={classes} {...rest}>
+    <Link to={to} {...shared}>
       {children}
     </Link>
   );
