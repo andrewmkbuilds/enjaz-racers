@@ -107,7 +107,7 @@ export default function CarCanvas({ variant = "hero", className }) {
       if (!width || !height) return;
       renderer.setSize(width, height, false);
       camera.aspect = width / height;
-      camera.position.z = baseZ + (camera.aspect < 1.3 ? 1.6 : 0);
+      camera.position.z = baseZ + (camera.aspect < 1.3 ? 2 : 0);
       camera.updateProjectionMatrix();
       if (reduce) renderer.render(scene, camera);
     };

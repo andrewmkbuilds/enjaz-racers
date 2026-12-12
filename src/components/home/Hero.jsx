@@ -112,32 +112,38 @@ export default function Hero({ content }) {
           </div>
 
           <div className="relative lg:col-span-6 xl:col-span-7">
-            <div className="relative mx-auto h-[40svh] min-h-[250px] w-full max-w-[760px] lg:h-[64svh] lg:max-w-none">
-              {webgl ? (
-                <ClientOnly fallback={null}>
-                  <Suspense
-                    fallback={<div className="h-full w-full animate-pulse rounded-full bg-white/[0.03]" aria-hidden="true" />}
-                  >
-                    <CarCanvas variant="hero" />
-                  </Suspense>
-                </ClientOnly>
-              ) : (
-                <Image
-                  src={IMAGES.hero}
-                  alt="Enjaz Racers car on the competition track"
-                  className="h-full w-full"
-                  fittingType="fill"
-                  focalPointX={0.5}
-                  focalPointY={0.55}
-                />
-              )}
+            <div className="relative mx-auto w-[min(84vw,300px)] sm:w-[min(70vw,380px)] lg:w-[min(56svh,520px)]">
+              <div
+                className="pointer-events-none absolute -inset-8 -z-10 rounded-full bg-[radial-gradient(circle_at_center,rgba(255,105,0,0.22),rgba(0,216,68,0.08)_45%,transparent_70%)] blur-2xl"
+                aria-hidden="true"
+              />
+              <div className="relative aspect-square w-full overflow-hidden rounded-full border border-white/15 bg-ink/60 shadow-[0_40px_120px_-40px_rgba(0,0,0,0.95)] ring-1 ring-inset ring-white/10">
+                {webgl ? (
+                  <ClientOnly fallback={null}>
+                    <Suspense
+                      fallback={<div className="h-full w-full animate-pulse rounded-full bg-white/[0.03]" aria-hidden="true" />}
+                    >
+                      <CarCanvas variant="hero" />
+                    </Suspense>
+                  </ClientOnly>
+                ) : (
+                  <Image
+                    src={IMAGES.hero}
+                    alt="Enjaz Racers car on the competition track"
+                    className="h-full w-full"
+                    fittingType="fill"
+                    focalPointX={0.5}
+                    focalPointY={0.55}
+                  />
+                )}
+              </div>
 
-              <span className="pointer-events-none absolute left-0 top-0 font-mono text-[9px] uppercase tracking-[0.3em] text-white/25">
-                Fig. 01 — Race chassis
-              </span>
-              <span className="pointer-events-none absolute bottom-0 right-0 font-mono text-[9px] uppercase tracking-[0.3em] text-signal/50">
-                WebGL · Live
-              </span>
+              <div className="mt-6 flex items-center justify-between gap-3 px-2">
+                <span className="font-mono text-[9px] uppercase tracking-[0.3em] text-white/25">
+                  Fig. 01 — Race chassis
+                </span>
+                <span className="font-mono text-[9px] uppercase tracking-[0.3em] text-signal/50">WebGL · Live</span>
+              </div>
             </div>
           </div>
         </div>
