@@ -4,25 +4,22 @@ import PageHeader from "@/components/site/PageHeader";
 import Reveal from "@/components/site/Reveal";
 import SectionLabel from "@/components/site/SectionLabel";
 import JourneyTimeline from "@/components/about/JourneyTimeline";
+import NationalsJourney from "@/components/about/NationalsJourney";
 import ClosingCta from "@/components/home/ClosingCta";
 import { useSiteContent } from "@/hooks/useSiteContent";
 import { useCollection } from "@/hooks/useCollection";
 import { DEFAULT_JOURNEY, DEFAULT_VALUES } from "@/lib/defaults";
 import { IMAGES } from "@/lib/brand";
+import { pageMeta } from "@/lib/seo";
 
 export const Route = createFileRoute("/_site/about")({
-  head: () => ({
-    meta: [
-      { title: "About Enjaz Racers — STEM Racing Team, Dubai" },
-      {
-        name: "description",
-        content:
-          "Who we are, what we stand for and how a STEM Racing team turns engineering ambition into a car that competes.",
-      },
-      { property: "og:title", content: "About Enjaz Racers" },
-      { property: "og:description", content: "Our mission, values and approach to STEM Racing." },
-    ],
-  }),
+  head: () =>
+    pageMeta({
+      title: "About Enjaz Racers — STEM Racing Team, Dubai",
+      description:
+        "Who Enjaz Racers are, what the team stands for, and how a Dubai STEM Racing team turned engineering ambition into a car that qualified through Regionals and competed at STEM Racing Nationals 2026.",
+      path: "/about",
+    }),
   component: AboutPage,
 });
 
@@ -38,8 +35,10 @@ function AboutPage() {
         title="Built on engineering. Driven by ambition."
         description="A STEM Racing team from Dubai with a simple standard: understand the car completely, and let preparation do the talking."
         image={IMAGES.workshop}
-        meta={["Dubai, UAE", "STEM Racing", "Engineering Programme"]}
+        meta={["Dubai, UAE", "STEM Racing", "Nationals 2026"]}
       />
+
+      <NationalsJourney />
 
       <section className="bg-paper py-20 md:py-28">
         <div className="mx-auto max-w-[1400px] px-5 md:px-8">

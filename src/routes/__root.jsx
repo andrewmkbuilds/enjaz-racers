@@ -5,6 +5,7 @@ import { NotFound } from "@/components/NotFound";
 import { Toaster } from "@/components/ui/sonner";
 import { AuthProvider } from "@/lib/AuthContext";
 import { Base44Scripts } from "base44:document";
+import { SITE_SCHEMA } from "@/lib/seo";
 import appCss from "@/index.css?url";
 
 export const Route = createRootRoute({
@@ -24,12 +25,6 @@ export const Route = createRootRoute({
       },
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: "Enjaz Racers" },
-      {
-        property: "og:image",
-        content:
-          "https://media.base44.com/images/public/user_68e0e4f99095a68d740562de/9555fe7c01a9cef03dafad53115dc36d_LogoWide.png",
-      },
-      { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
       {
@@ -70,6 +65,10 @@ function RootDocument({ children }) {
     <html lang="en" suppressHydrationWarning>
       <head>
         <HeadContent />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(SITE_SCHEMA) }}
+        />
       </head>
       {/* data-react-root: the builder's preview bridge looks for #root and falls back to this. */}
       <body data-react-root="true">

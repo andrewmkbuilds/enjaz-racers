@@ -30,8 +30,14 @@ export default function StageSection({ stage, index }) {
 
             {gallery.length > 0 ? (
               <div className="mt-3 grid grid-cols-3 gap-3">
-                {gallery.map((src) => (
-                  <Image key={src} src={src} alt="" className="aspect-square w-full" fittingType="fill" />
+                {gallery.map((src, galleryIndex) => (
+                  <Image
+                    key={src}
+                    src={src}
+                    alt={`${stage.title} — engineering detail ${galleryIndex + 1}`}
+                    className="aspect-square w-full"
+                    fittingType="fill"
+                  />
                 ))}
               </div>
             ) : null}

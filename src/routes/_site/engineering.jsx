@@ -10,6 +10,7 @@ import Marquee from "@/components/site/Marquee";
 import { useCollection } from "@/hooks/useCollection";
 import { DEFAULT_ENGINEERING } from "@/lib/defaults";
 import { IMAGES } from "@/lib/brand";
+import { pageMeta } from "@/lib/seo";
 
 export const routeMeta = {
   title: "Engineering — Enjaz Racers",
@@ -18,14 +19,12 @@ export const routeMeta = {
 };
 
 export const Route = createFileRoute("/_site/engineering")({
-  head: () => ({
-    meta: [
-      { title: routeMeta.title },
-      { name: "description", content: routeMeta.description },
-      { property: "og:title", content: "Engineering — Enjaz Racers" },
-      { property: "og:description", content: routeMeta.description },
-    ],
-  }),
+  head: () =>
+    pageMeta({
+      title: "Engineering — Enjaz Racers STEM Racing Team",
+      description: routeMeta.description,
+      path: "/engineering",
+    }),
   component: EngineeringPage,
 });
 

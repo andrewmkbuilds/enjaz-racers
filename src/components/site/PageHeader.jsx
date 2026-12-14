@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
-import { useRouter } from "@tanstack/react-router";
+import { useRouter, useRouterState } from "@tanstack/react-router";
+import JsonLd from "@/components/seo/JsonLd";
+import { breadcrumbSchema } from "@/lib/seo";
 import { ArrowLeft } from "lucide-react";
 import { Image } from "@/components/ui/image";
 import { IMAGES } from "@/lib/brand";
@@ -8,9 +10,24 @@ import Parallax from "@/components/motion/Parallax";
 import { isNativeApp } from "@/lib/nativeApp";
 import { goBack } from "@/lib/navigation";
 
+const PAGE_NAMES = {
+  "/about": "About",
+  "/engineering": "Engineering",
+  "/team": "The Team",
+  "/partners": "Partners & Sponsorship",
+  "/contact": "Contact",
+};
+
 export default function PageHeader({ eyebrow, title, description, image = IMAGES.garage, meta }) {
   const router = useRouter();
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
   const [native, setNative] = useState(false);
+  const trail = PAGE_NAMES[pathname]
+    ? [
+        { name: "Home", path: "/" },
+        { name: PAGE_NAMES[pathname], path: pathname },
+      ]
+    : null;
 
   useEffect(() => {
     setNative(isNativeApp());
@@ -18,6 +35,7 @@ export default function PageHeader({ eyebrow, title, description, image = IMAGES
 
   return (
     <section className="page-hero relative isolate overflow-hidden bg-ink pt-32 text-white md:pt-40">
+      {trail ? <JsonLd data={breadcrumbSchema(trail)} /> : null}
       <Parallax speed={-44} className="absolute inset-x-0 -top-24 -bottom-24 -z-10">
         <Image
           src={image}

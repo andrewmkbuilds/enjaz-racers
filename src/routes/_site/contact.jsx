@@ -6,20 +6,16 @@ import SectionLabel from "@/components/site/SectionLabel";
 import ContactForm from "@/components/contact/ContactForm";
 import { useSiteContent } from "@/hooks/useSiteContent";
 import { IMAGES } from "@/lib/brand";
+import { pageMeta } from "@/lib/seo";
 
 export const Route = createFileRoute("/_site/contact")({
-  head: () => ({
-    meta: [
-      { title: "Contact — Enjaz Racers" },
-      {
-        name: "description",
-        content:
-          "Contact Enjaz Racers, a STEM Racing team based in Dubai, United Arab Emirates. General, sponsorship and collaboration enquiries.",
-      },
-      { property: "og:title", content: "Contact — Enjaz Racers" },
-      { property: "og:description", content: "Get in touch with the Enjaz Racers team in Dubai." },
-    ],
-  }),
+  head: () =>
+    pageMeta({
+      title: "Contact — Enjaz Racers STEM Racing Team, Dubai",
+      description:
+        "Contact Enjaz Racers, a STEM Racing team based in Dubai, United Arab Emirates. General, sponsorship and collaboration enquiries.",
+      path: "/contact",
+    }),
   component: ContactPage,
 });
 

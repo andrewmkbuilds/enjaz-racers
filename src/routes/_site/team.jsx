@@ -3,23 +3,21 @@ import PageHeader from "@/components/site/PageHeader";
 import Reveal from "@/components/site/Reveal";
 import SectionLabel from "@/components/site/SectionLabel";
 import TeamProfile from "@/components/team/TeamProfile";
+import TeamQuotes from "@/components/team/TeamQuotes";
 import EmptyState from "@/components/site/EmptyState";
 import ActionLink from "@/components/site/ActionLink";
 import { useCollection } from "@/hooks/useCollection";
 import { IMAGES } from "@/lib/brand";
+import { pageMeta } from "@/lib/seo";
 
 export const Route = createFileRoute("/_site/team")({
-  head: () => ({
-    meta: [
-      { title: "The Team — Enjaz Racers" },
-      {
-        name: "description",
-        content: "The engineers, designers and managers behind Enjaz Racers, a STEM Racing team in Dubai.",
-      },
-      { property: "og:title", content: "The Team — Enjaz Racers" },
-      { property: "og:description", content: "One team. One direction. Meet Enjaz Racers." },
-    ],
-  }),
+  head: () =>
+    pageMeta({
+      title: "The Team — Enjaz Racers STEM Racing, Dubai",
+      description:
+        "The engineers, designers, manufacturers and managers behind Enjaz Racers, a student STEM Racing team in Dubai, UAE.",
+      path: "/team",
+    }),
   component: TeamPage,
 });
 
@@ -93,10 +91,12 @@ function TeamPage() {
         </div>
       </section>
 
+      <TeamQuotes />
+
       <section className="bg-ink py-20 text-white md:py-24">
         <div className="mx-auto max-w-[1400px] px-5 md:px-8">
           <Reveal>
-            <SectionLabel tone="dark">Disciplines / 02</SectionLabel>
+            <SectionLabel tone="dark">Disciplines / 03</SectionLabel>
             <h2 className="mt-6 max-w-2xl font-heading text-[clamp(1.7rem,3.4vw,2.6rem)] font-semibold uppercase leading-[0.95] tracking-[-0.03em]">
               Every role carries the car
             </h2>

@@ -130,6 +130,8 @@ export default function Hero({ content }) {
                   <Image
                     src={IMAGES.hero}
                     alt="Enjaz Racers car on the competition track"
+                    loading="eager"
+                    fetchPriority="high"
                     className="h-full w-full"
                     fittingType="fill"
                     focalPointX={0.5}

@@ -9,23 +9,16 @@ import SponsorForm from "@/components/partners/SponsorForm";
 import { useCollection } from "@/hooks/useCollection";
 import { DEFAULT_TIERS, DEFAULT_WHY_PARTNER } from "@/lib/defaults";
 import { IMAGES } from "@/lib/brand";
+import { pageMeta } from "@/lib/seo";
 
 export const Route = createFileRoute("/_site/partners")({
-  head: () => ({
-    meta: [
-      { title: "Partners & Sponsorship — Enjaz Racers" },
-      {
-        name: "description",
-        content:
-          "Partner with Enjaz Racers, a STEM Racing team in Dubai. Sponsorship tiers from AED 1,000, with brand visibility, STEM association and engineering exposure.",
-      },
-      { property: "og:title", content: "Your brand. Our drive. — Enjaz Racers" },
-      {
-        property: "og:description",
-        content: "Partner with a STEM Racing team driven by engineering, innovation and ambition.",
-      },
-    ],
-  }),
+  head: () =>
+    pageMeta({
+      title: "Partners & Sponsorship — Enjaz Racers STEM Racing Dubai",
+      description:
+        "Partner with Enjaz Racers, a STEM Racing team in Dubai. Sponsorship tiers from AED 1,000, with brand visibility, STEM association and engineering exposure at national level.",
+      path: "/partners",
+    }),
   component: PartnersPage,
 });
 
