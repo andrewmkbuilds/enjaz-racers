@@ -4,6 +4,7 @@ import { toast } from "sonner";
 import { Loader2, Pencil, Plus, Trash2 } from "lucide-react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Switch } from "@/components/ui/switch";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import ImageField from "@/components/admin/ImageField";
 import { inputClass } from "@/components/forms/Field";
 import { cn } from "@/lib/utils";
@@ -85,18 +86,26 @@ export default function EntityManager({ entity, fields, titleField = "name", sub
   const handleSave = async (event) => {
     event.preventDefault();
     setSaving(true);
+    const previousItems = items;
+    const payload = serializeForm();
+    if (editing) {
+      setItems((current) =>
+        current.map((record) => (record.id === editing.id ? { ...record, ...payload } : record))
+      );
+    }
     try {
-      const payload = serializeForm();
       if (editing) {
         await base44.entities[entity].update(editing.id, payload);
         toast.success("Saved");
       } else {
-        await base44.entities[entity].create(payload);
+        const created = await base44.entities[entity].create(payload);
+        setItems((current) => [...current, created]);
         toast.success("Added");
       }
       setOpen(false);
       await load();
     } catch (error) {
+      setItems(previousItems);
       toast.error("Could not save. Check the required fields.");
     } finally {
       setSaving(false);
@@ -125,12 +134,16 @@ export default function EntityManager({ entity, fields, titleField = "name", sub
 
   const handleDelete = async () => {
     if (!deleting) return;
+    const previousItems = items;
+    const target = deleting;
+    setDeleting(null);
+    setItems((current) => current.filter((record) => record.id !== target.id));
     try {
-      await base44.entities[entity].delete(deleting.id);
+      await base44.entities[entity].delete(target.id);
       toast.success("Deleted");
-      setDeleting(null);
       await load();
     } catch (error) {
+      setItems(previousItems);
       toast.error("Could not delete that record.");
     }
   };
@@ -248,17 +261,21 @@ export default function EntityManager({ entity, fields, titleField = "name", sub
                       <span className="text-sm text-ink/70">{form[field.name] ? "On" : "Off"}</span>
                     </div>
                   ) : field.type === "select" ? (
-                    <select
-                      value={form[field.name] || ""}
-                      onChange={(event) => setValue(field.name, event.target.value)}
-                      className={inputClass}
+                    <Select
+                      value={form[field.name] || undefined}
+                      onValueChange={(value) => setValue(field.name, value)}
                     >
-                      {(field.options || []).map((option) => (
-                        <option key={option.value} value={option.value}>
-                          {option.label}
-                        </option>
-                      ))}
-                    </select>
+                      <SelectTrigger className="h-11 w-full rounded-none border-ink/20 bg-white text-left text-sm text-ink">
+                        <SelectValue placeholder="Select" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {(field.options || []).map((option) => (
+                          <SelectItem key={option.value} value={option.value}>
+                            {option.label}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
                   ) : field.type === "image" ? (
                     <ImageField value={form[field.name]} onChange={(value) => setValue(field.name, value)} />
                   ) : field.type === "list" || field.type === "imageList" ? (

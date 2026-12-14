@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Check, ChevronsUpDown, Copy, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command";
 import { Input } from "@/components/ui/input";
 import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/ui/input-otp";
@@ -227,8 +228,13 @@ export function MfaNotice({ error, signInPath = "/login" }) {
 
 export function RememberDevice({ checked, onChange }) {
   return (
-    <label className="flex items-center justify-center gap-2 text-sm text-muted-foreground">
-      <input type="checkbox" className="h-4 w-4 accent-primary" checked={checked} onChange={(e) => onChange(e.target.checked)} />
+    <label className="flex min-h-11 cursor-pointer items-center justify-center gap-2 text-sm text-muted-foreground">
+      <Checkbox
+        checked={checked}
+        onCheckedChange={(value) => onChange(Boolean(value))}
+        aria-label="Remember this device for 30 days"
+        className="h-5 w-5"
+      />
       Remember this device for 30 days
     </label>
   );

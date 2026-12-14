@@ -1,5 +1,7 @@
 import { useState } from "react";
-import { base44 } from "@/api/base44Client";
+import { useServerFn } from "@tanstack/react-start";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { submitSponsorEnquiry } from "@/lib/server-fns";
 import { Check, Loader2 } from "lucide-react";
 import Field, { inputClass, fieldBorder } from "@/components/forms/Field";
 import { useCollection } from "@/hooks/useCollection";
@@ -21,10 +23,13 @@ const EMPTY = {
 
 export default function SponsorForm() {
   const [form, setForm] = useState(EMPTY);
+  const [trap, setTrap] = useState("");
+  const [startedAt] = useState(() => Date.now());
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState("idle");
   const [submitError, setSubmitError] = useState("");
 
+  const sendEnquiry = useServerFn(submitSponsorEnquiry);
   const tiers = useCollection("SponsorshipTier", { sort: "order" });
   const tierList = tiers.items.length > 0 ? tiers.items : DEFAULT_TIERS;
   const interests = [
@@ -56,16 +61,19 @@ export default function SponsorForm() {
     setStatus("loading");
     setSubmitError("");
     try {
-      await base44.entities.SponsorEnquiry.create({
-        company_name: form.company_name.trim(),
-        contact_name: form.contact_name.trim(),
-        email: form.email.trim(),
-        phone: form.phone.trim(),
-        website: form.website.trim(),
-        partnership_interest: form.partnership_interest,
-        amount: form.amount.trim(),
-        message: form.message.trim(),
-        status: "new",
+      await sendEnquiry({
+        data: {
+          company_name: form.company_name.trim(),
+          contact_name: form.contact_name.trim(),
+          email: form.email.trim(),
+          phone: form.phone.trim(),
+          website: form.website.trim(),
+          partnership_interest: form.partnership_interest,
+          amount: form.amount.trim(),
+          message: form.message.trim(),
+          company_fax: trap,
+          elapsed_ms: Date.now() - startedAt,
+        },
       });
       setStatus("success");
       setForm(EMPTY);
@@ -100,7 +108,17 @@ export default function SponsorForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="space-y-5">
+    <form onSubmit={handleSubmit} noValidate className="relative space-y-5">
+      <input
+        type="text"
+        name="company_fax"
+        value={trap}
+        onChange={(event) => setTrap(event.target.value)}
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        className="pointer-events-none absolute left-[-9999px] h-0 w-0 opacity-0"
+      />
       <div className="grid gap-5 sm:grid-cols-2">
         <Field label="Company name" name="company_name" required error={errors.company_name} tone="dark">
           <input
@@ -170,19 +188,27 @@ export default function SponsorForm() {
       </div>
 
       <Field label="Partnership interest" name="partnership_interest" tone="dark">
-        <select
-          id="partnership_interest"
-          value={form.partnership_interest}
-          onChange={update("partnership_interest")}
-          className={inputClass}
+        <Select
+          value={form.partnership_interest || undefined}
+          onValueChange={(value) => {
+            setForm((previous) => ({ ...previous, partnership_interest: value }));
+            setErrors((previous) => ({ ...previous, partnership_interest: undefined }));
+          }}
         >
-          <option value="">Select a package</option>
-          {interests.map((interest) => (
-            <option key={interest} value={interest}>
-              {interest}
-            </option>
-          ))}
-        </select>
+          <SelectTrigger
+            id="partnership_interest"
+            className="h-[46px] w-full rounded-none border-ink/20 bg-white text-left text-sm text-ink"
+          >
+            <SelectValue placeholder="Select a package" />
+          </SelectTrigger>
+          <SelectContent>
+            {interests.map((interest) => (
+              <SelectItem key={interest} value={interest}>
+                {interest}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
       </Field>
 
       <Field label="Message" name="message" required error={errors.message} tone="dark">

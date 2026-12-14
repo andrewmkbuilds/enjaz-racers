@@ -1,11 +1,23 @@
+import { useEffect, useState } from "react";
+import { useRouter } from "@tanstack/react-router";
+import { ArrowLeft } from "lucide-react";
 import { Image } from "@/components/ui/image";
 import { IMAGES } from "@/lib/brand";
 import RuneMark from "@/components/site/RuneMark";
 import Parallax from "@/components/motion/Parallax";
+import { isNativeApp } from "@/lib/nativeApp";
+import { goBack } from "@/lib/navigation";
 
 export default function PageHeader({ eyebrow, title, description, image = IMAGES.garage, meta }) {
+  const router = useRouter();
+  const [native, setNative] = useState(false);
+
+  useEffect(() => {
+    setNative(isNativeApp());
+  }, []);
+
   return (
-    <section className="relative isolate overflow-hidden bg-ink pt-32 text-white md:pt-40">
+    <section className="page-hero relative isolate overflow-hidden bg-ink pt-32 text-white md:pt-40">
       <Parallax speed={-44} className="absolute inset-x-0 -top-24 -bottom-24 -z-10">
         <Image
           src={image}
@@ -48,6 +60,18 @@ export default function PageHeader({ eyebrow, title, description, image = IMAGES
       />
 
       <div className="relative mx-auto max-w-[1400px] px-5 pb-16 md:px-8 md:pb-24">
+        {native ? (
+          <button
+            type="button"
+            onClick={() => goBack(router)}
+            className="mb-6 flex h-11 items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-white/80"
+            aria-label="Go back"
+          >
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            Back
+          </button>
+        ) : null}
+
         <div className="flex animate-fade-up items-center gap-2.5">
           <span className="h-px w-4 bg-signal" aria-hidden="true" />
           <span className="h-px w-6 bg-brand" aria-hidden="true" />

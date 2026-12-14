@@ -19,13 +19,28 @@ const EMPTY = {
   published: false,
 };
 
+function toForm(member) {
+  if (!member) return EMPTY;
+  return {
+    ...EMPTY,
+    name: member.name ?? "",
+    role: member.role ?? "",
+    bio: member.bio ?? "",
+    portrait_url: member.portrait_url ?? "",
+    linkedin_url: member.linkedin_url ?? "",
+    instagram_url: member.instagram_url ?? "",
+    order: member.order ?? 0,
+    published: Boolean(member.published),
+  };
+}
+
 export default function TeamMemberEditor({ member, saving, onSave, onDelete, onCancel }) {
   const [form, setForm] = useState(EMPTY);
   const [errors, setErrors] = useState({});
   const [confirming, setConfirming] = useState(false);
 
   useEffect(() => {
-    setForm(member ? { ...EMPTY, ...member } : EMPTY);
+    setForm(toForm(member));
     setErrors({});
   }, [member]);
 

@@ -27,13 +27,23 @@ export default function SiteNav() {
     };
   }, [open]);
 
+  useEffect(() => {
+    if (!open) return undefined;
+    const onKeyDown = (event) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [open]);
+
   const overHero = pathname === "/" && !scrolled;
   const solid = !overHero;
 
   return (
     <header
+      style={{ paddingTop: "env(safe-area-inset-top)" }}
       className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-colors duration-300",
+        "site-topnav fixed inset-x-0 top-0 z-50 transition-colors duration-300",
         solid ? "border-b border-white/10 bg-ink/95 backdrop-blur-md" : "bg-transparent"
       )}
     >
@@ -87,9 +97,10 @@ export default function SiteNav() {
           <button
             type="button"
             onClick={() => setOpen((value) => !value)}
-            className="flex h-10 w-10 items-center justify-center border border-white/20 text-white lg:hidden"
+            className="flex h-11 w-11 items-center justify-center border border-white/20 text-white lg:hidden"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
+            aria-controls="site-mobile-menu"
           >
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -97,7 +108,7 @@ export default function SiteNav() {
       </div>
 
       {open && (
-        <div className="border-t border-white/10 bg-ink lg:hidden">
+        <div id="site-mobile-menu" className="border-t border-white/10 bg-ink lg:hidden">
           <nav className="mx-auto flex max-w-[1400px] flex-col px-5 py-4" aria-label="Mobile">
             {NAV_LINKS.map((link) => (
               <Link

@@ -88,6 +88,11 @@
   html {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
   }
 
   body {
@@ -139,6 +144,48 @@
 
   .text-balance {
     text-wrap: balance;
+  }
+
+  .tech-hover {
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), filter 0.5s ease;
+  }
+
+  .tech-hover:hover {
+    transform: translateY(-3px);
+    filter: drop-shadow(0 0 12px rgba(255, 105, 0, 0.28));
+  }
+
+  .icon-nudge {
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), color 0.35s ease;
+  }
+
+  .group:hover .icon-nudge,
+  .group:focus-visible .icon-nudge {
+    transform: translate(2px, -2px);
+  }
+
+  .rune-hover {
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;
+  }
+
+  .rune-hover:hover {
+    transform: scale(1.08);
+    filter: drop-shadow(0 0 6px rgba(0, 216, 68, 0.5));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tech-hover,
+  .icon-nudge,
+  .rune-hover {
+    transition: none !important;
+  }
+
+  .tech-hover:hover,
+  .rune-hover:hover,
+  .group:hover .icon-nudge {
+    transform: none;
+    filter: none;
   }
 }
 
@@ -279,4 +326,78 @@
   .tilt-glare {
     display: none;
   }
+}
+
+/* The browser keeps its own pull-to-refresh and overscroll gestures; only the
+   store app replaces them with its in-app refresh. */
+html[data-native="true"],
+html[data-native="true"] body {
+  overscroll-behavior-y: none;
+}
+
+a,
+button,
+[role="button"],
+[role="tab"] {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Store-app chrome: applied only when the native shell marks the document. */
+html[data-native="true"] body {
+  padding-top: calc(56px + env(safe-area-inset-top));
+  padding-bottom: calc(68px + env(safe-area-inset-bottom));
+}
+
+html[data-native="true"] .site-topnav {
+  display: none;
+}
+
+html[data-native="true"] .page-hero {
+  padding-top: 1.75rem !important;
+}
+
+html[data-native="true"] button,
+html[data-native="true"] [role="button"],
+html[data-native="true"] a.tab-link {
+  min-height: 44px;
+}
+
+html[data-native="true"] input,
+html[data-native="true"] textarea,
+html[data-native="true"] select {
+  font-size: 16px;
+}
+
+html[data-native="true"] label {
+  font-size: 12px !important;
+}
+
+html[data-native="true"] nav,
+html[data-native="true"] button,
+html[data-native="true"] [role="tablist"] {
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+/* Anchored links land below the fixed native header instead of under it. */
+html[data-native="true"] {
+  scroll-padding-top: calc(56px + env(safe-area-inset-top));
+}
+
+/* Dark mode remap for surfaces authored with the light palette. */
+.dark .bg-white {
+  background-color: hsl(var(--card));
+}
+
+.dark .bg-paper {
+  background-color: hsl(var(--background));
+}
+
+.dark [class*="text-ink"] {
+  color: hsl(var(--foreground));
+}
+
+.dark [class*="border-ink"] {
+  border-color: hsl(var(--border));
 }

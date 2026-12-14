@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { LOGO_WIDE, NAV_LINKS } from "@/lib/brand";
 import RuneMark from "@/components/site/RuneMark";
+import NewsletterForm from "@/components/site/NewsletterForm";
 
 const ENGINEERING_LINKS = [
   { label: "Concept & Research", to: "/engineering" },
@@ -36,11 +37,19 @@ export default function SiteFooter({ content }) {
               <Link
                 to="/partners"
                 hash="enquire"
-                className="mt-3 inline-flex items-center gap-2 bg-brand px-5 py-3 font-mono text-[10px] uppercase tracking-[0.2em] text-white transition-colors hover:bg-brand/90"
+                className="group mt-3 inline-flex items-center gap-2 bg-brand px-5 py-3 font-mono text-[10px] uppercase tracking-[0.2em] text-white transition-colors hover:bg-brand/90"
               >
                 Become a Partner
-                <ArrowUpRight className="h-3.5 w-3.5" />
+                <ArrowUpRight className="icon-nudge h-3.5 w-3.5" />
               </Link>
+            </div>
+
+            <div className="mt-8">
+              <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-white/65">
+                <span className="mr-2 inline-block h-1 w-1 bg-signal align-middle" aria-hidden="true" />
+                Newsletter
+              </p>
+              <NewsletterForm />
             </div>
           </div>
 
@@ -112,10 +121,10 @@ export default function SiteFooter({ content }) {
                       href={social.url}
                       target="_blank"
                       rel="noreferrer noopener"
-                      className="flex items-center gap-1 border border-white/40 px-3 py-2 font-mono text-[10px] uppercase tracking-[0.14em] text-white/70 transition-colors hover:border-signal hover:text-signal"
+                      className="group flex items-center gap-1 border border-white/40 px-3 py-2 font-mono text-[10px] uppercase tracking-[0.14em] text-white/70 transition-colors hover:border-signal hover:text-signal"
                     >
                       {social.platform}
-                      <ArrowUpRight className="h-3 w-3" />
+                      <ArrowUpRight className="icon-nudge h-3 w-3" />
                     </a>
                   </li>
                 ))}

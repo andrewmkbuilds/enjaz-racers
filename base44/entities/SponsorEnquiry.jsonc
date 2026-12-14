@@ -27,6 +27,10 @@
       "type": "string",
       "maxLength": 3000
     },
+    "description": {
+      "type": "string",
+      "maxLength": 1000
+    },
     "status": {
       "type": "string",
       "enum": [
@@ -40,6 +44,11 @@
         "gray"
       ],
       "default": "new"
+    },
+    "synced_to_sheet": {
+      "type": "boolean",
+      "default": false,
+      "description": "Set once the enquiry has been added to the Google Sheets tracker"
     }
   },
   "required": [

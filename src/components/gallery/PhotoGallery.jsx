@@ -1,9 +1,9 @@
 import { useState } from "react";
-import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { Image } from "@/components/ui/image";
 import Reveal from "@/components/site/Reveal";
 import SectionLabel from "@/components/site/SectionLabel";
 import GalleryTile from "@/components/gallery/GalleryTile";
+import GalleryLightbox from "@/components/gallery/GalleryLightbox";
 import { useCollection } from "@/hooks/useCollection";
 import { useAuth } from "@/lib/AuthContext";
 
@@ -47,8 +47,8 @@ export default function PhotoGallery() {
 
   return (
     <section className="relative overflow-hidden bg-ink py-16 text-white md:py-20">
-      <div className="mx-auto max-w-[1600px] px-3 md:px-5">
-        <div className="flex flex-wrap items-end justify-between gap-6 px-2">
+      <div className="w-full px-2 md:px-3">
+        <div className="flex flex-wrap items-end justify-between gap-6 px-3 md:px-5">
           <Reveal>
             <SectionLabel tone="dark">Gallery / In the field</SectionLabel>
             <h2 className="mt-5 font-heading text-[clamp(1.9rem,4.4vw,3.4rem)] font-semibold uppercase leading-[0.92] tracking-[-0.03em]">
@@ -97,7 +97,7 @@ export default function PhotoGallery() {
         </Reveal>
 
         {rest.length > 0 && (
-          <div className="mt-3 columns-1 gap-3 sm:columns-2 lg:columns-3">
+          <div className="mt-2 columns-1 gap-2 sm:columns-2 lg:columns-3 xl:columns-4">
             {rest.map((item, index) => (
               <GalleryTile
                 key={item.id}
@@ -110,35 +110,7 @@ export default function PhotoGallery() {
         )}
       </div>
 
-      <Dialog open={Boolean(active)} onOpenChange={(open) => !open && setActive(null)}>
-        <DialogContent className="max-w-5xl border-0 bg-ink p-0 text-white">
-          {active ? (
-            <div>
-              <div className="relative h-[60vh] w-full bg-black">
-                <Image
-                  src={active.image_url}
-                  alt={active.title || "Enjaz Racers"}
-                  className="h-full w-full"
-                  fittingType="fit"
-                />
-              </div>
-              <div className="p-5 md:p-6">
-                {active.category ? (
-                  <span className="font-mono text-[10px] uppercase tracking-[0.24em] text-brand">
-                    {active.category}
-                  </span>
-                ) : null}
-                <DialogTitle className="mt-2 font-heading text-lg font-semibold uppercase tracking-tight">
-                  {active.title || "Gallery"}
-                </DialogTitle>
-                {active.caption ? (
-                  <p className="mt-2 max-w-2xl text-sm leading-relaxed text-white/60">{active.caption}</p>
-                ) : null}
-              </div>
-            </div>
-          ) : null}
-        </DialogContent>
-      </Dialog>
+      <GalleryLightbox item={active} onClose={() => setActive(null)} />
     </section>
   );
 }

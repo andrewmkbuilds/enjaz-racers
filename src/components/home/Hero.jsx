@@ -68,8 +68,8 @@ export default function Hero({ content }) {
       </div>
 
       <div className="relative mx-auto w-full max-w-[1400px] px-5 md:px-8">
-        <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-6">
-          <div className="lg:col-span-6 xl:col-span-5">
+        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-x-10 xl:gap-x-14">
+          <div className="min-w-0 lg:col-span-7 xl:col-span-7">
             <div className="flex items-center gap-3">
               <span className="h-px w-6 bg-signal" aria-hidden="true" />
               <img src={LOGO_ROUND} alt="" aria-hidden="true" className="h-7 w-7" width="28" height="28" />
@@ -79,7 +79,7 @@ export default function Hero({ content }) {
               <RuneMark className="ml-1 text-signal/70" runeClassName="h-3 w-3" />
             </div>
 
-            <h1 className="mt-6 font-heading text-[clamp(2.4rem,7vw,6rem)] font-semibold uppercase leading-[0.9] tracking-[-0.04em]">
+            <h1 className="mt-6 font-heading text-[clamp(2.4rem,6.8vw,5.25rem)] font-semibold uppercase leading-[0.92] tracking-[-0.04em] [overflow-wrap:break-word]">
               {lines.map((line, index) => (
                 <span key={line} className="block animate-fade-up" style={{ animationDelay: `${index * 120}ms` }}>
                   {line}
@@ -111,8 +111,8 @@ export default function Hero({ content }) {
             </div>
           </div>
 
-          <div className="relative lg:col-span-6 xl:col-span-7">
-            <div className="relative mx-auto w-[min(84vw,300px)] sm:w-[min(70vw,380px)] lg:w-[min(56svh,520px)]">
+          <div className="relative min-w-0 lg:col-span-5 xl:col-span-5">
+            <div className="relative mx-auto w-[min(84vw,300px)] sm:w-[min(70vw,380px)] lg:w-[min(52svh,460px)]">
               <div
                 className="pointer-events-none absolute -inset-8 -z-10 rounded-full bg-[radial-gradient(circle_at_center,rgba(255,105,0,0.22),rgba(0,216,68,0.08)_45%,transparent_70%)] blur-2xl"
                 aria-hidden="true"

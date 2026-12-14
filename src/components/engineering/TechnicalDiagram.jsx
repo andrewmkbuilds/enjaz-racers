@@ -67,7 +67,7 @@ export default function TechnicalDiagram() {
 
         <svg
           viewBox="0 0 400 250"
-          className="relative mx-auto h-full w-full max-h-[340px] p-4"
+          className="tech-hover relative mx-auto h-full w-full max-h-[340px] p-4"
           role="img"
           aria-label="Top view schematic of the Enjaz Racers car"
         >
@@ -108,7 +108,7 @@ export default function TechnicalDiagram() {
               onFocus={() => setActive(spot.id)}
               aria-pressed={isActive}
               aria-label={`${spot.code} ${spot.title}`}
-              className="absolute -translate-x-1/2 -translate-y-1/2 p-2"
+              className="absolute -translate-x-1/2 -translate-y-1/2 p-2 transition-transform duration-300 ease-out hover:scale-110"
               style={{ left: `${spot.x}%`, top: `${spot.y}%` }}
             >
               <span className="relative flex h-5 w-5 items-center justify-center">

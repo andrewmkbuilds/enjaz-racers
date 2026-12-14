@@ -1,30 +1,45 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { base44 } from "@/api/base44Client";
 
+// Collection reads are cached per query so returning to a screen does not
+// refetch, and a single "native:refresh" event re-runs them for pull-to-refresh.
+const cache = new Map();
+
 export function useCollection(entityName, { sort = "-created_date", limit = 100, filter = null } = {}) {
-  const [state, setState] = useState({ items: [], loading: true, error: null });
   const key = JSON.stringify({ entityName, sort, limit, filter });
+  const [state, setState] = useState(() => {
+    const cached = cache.get(key);
+    return cached
+      ? { items: cached, loading: false, error: null }
+      : { items: [], loading: true, error: null };
+  });
 
-  useEffect(() => {
-    let active = true;
+  const load = useCallback(async () => {
     setState((previous) => ({ ...previous, loading: true }));
-
-    base44.entities[entityName]
-      .filter(filter || {}, { sort, limit })
-      .then((result) => {
-        if (!active) return;
-        const items = Array.isArray(result) ? result : result?.items || [];
-        setState({ items, loading: false, error: null });
-      })
-      .catch((error) => {
-        if (!active) return;
-        setState({ items: [], loading: false, error });
-      });
-
-    return () => {
-      active = false;
-    };
+    try {
+      const result = await base44.entities[entityName].filter(filter || {}, { sort, limit });
+      const items = Array.isArray(result) ? result : result?.items || [];
+      cache.set(key, items);
+      setState({ items, loading: false, error: null });
+      return items;
+    } catch (error) {
+      setState((previous) => ({ ...previous, loading: false, error }));
+      return [];
+    }
   }, [key]);
 
-  return state;
+  useEffect(() => {
+    load();
+  }, [load]);
+
+  useEffect(() => {
+    const onRefresh = () => {
+      cache.delete(key);
+      load();
+    };
+    window.addEventListener("native:refresh", onRefresh);
+    return () => window.removeEventListener("native:refresh", onRefresh);
+  }, [key, load]);
+
+  return { ...state, refetch: load };
 }

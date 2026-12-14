@@ -36,7 +36,7 @@ export function RuneFrey({ className }) {
 
 export default function RuneMark({ className, runeClassName }) {
   return (
-    <span className={cn("inline-flex items-center gap-1.5 text-signal", className)} aria-hidden="true">
+    <span className={cn("rune-hover inline-flex items-center gap-1.5 text-signal", className)} aria-hidden="true">
       <RuneTyr className={runeClassName} />
       <RuneFrey className={runeClassName} />
     </span>

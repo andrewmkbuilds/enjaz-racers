@@ -10,6 +10,10 @@
       "type": "string",
       "maxLength": 300
     },
+    "description": {
+      "type": "string",
+      "maxLength": 1000
+    },
     "image_url": {
       "type": "string"
     },

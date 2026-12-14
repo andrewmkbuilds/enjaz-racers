@@ -8,7 +8,7 @@ export default function GalleryTile({ item, ratio = "aspect-[4/3]", onOpen }) {
     <button
       type="button"
       onClick={() => onOpen(item)}
-      className="group relative mb-3 block w-full break-inside-avoid overflow-hidden bg-ink text-left"
+      className="group relative mb-2 block w-full break-inside-avoid overflow-hidden bg-ink text-left"
     >
       <div className={cn("relative w-full", ratio)}>
         <Image

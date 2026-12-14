@@ -1,7 +1,8 @@
-import { Link, useRouterState } from "@tanstack/react-router";
-import { ExternalLink, LogOut } from "lucide-react";
+import { Link, useRouter, useRouterState } from "@tanstack/react-router";
+import { ArrowLeft, ExternalLink, LogOut, UserRound } from "lucide-react";
 import { useAuth } from "@/lib/AuthContext";
 import { cn } from "@/lib/utils";
+import { goBack } from "@/lib/navigation";
 import { LOGO_ROUND } from "@/lib/brand";
 
 const LINKS = [
@@ -15,15 +16,27 @@ const LINKS = [
 
 export default function AdminShell({ title, description, children, actions }) {
   const pathname = useRouterState({ select: (state) => state.location.pathname });
+  const router = useRouter();
   const { user, logout } = useAuth();
 
   return (
-    <div className="min-h-screen bg-paper">
-      <header className="border-b border-ink/10 bg-white">
+    <div className="min-h-dvh bg-paper" style={{ paddingBottom: "env(safe-area-inset-bottom)" }}>
+      <header
+        className="border-b border-ink/10 bg-white"
+        style={{ paddingTop: "env(safe-area-inset-top)" }}
+      >
         <div className="mx-auto flex h-16 max-w-[1500px] items-center justify-between px-5 md:px-8">
           <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={() => goBack(router, "/admin")}
+              className="flex h-11 w-11 items-center justify-center border border-ink/15 text-ink/70 transition-colors hover:border-ink hover:text-ink"
+              aria-label="Go back"
+            >
+              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            </button>
             <img src={LOGO_ROUND} alt="" aria-hidden="true" className="h-7 w-7" />
-            <span className="font-heading text-sm font-semibold uppercase tracking-[0.14em] text-ink">
+            <span className="hidden font-heading text-sm font-semibold uppercase tracking-[0.14em] text-ink sm:inline">
               Enjaz Racers · Admin
             </span>
           </div>
@@ -38,6 +51,13 @@ export default function AdminShell({ title, description, children, actions }) {
             <span className="hidden font-mono text-[10px] uppercase tracking-[0.18em] text-ink/70 md:block">
               {user?.email}
             </span>
+            <Link
+              to="/account"
+              className="flex items-center gap-1.5 border border-ink/15 px-3 py-2 font-mono text-[10px] uppercase tracking-[0.18em] text-ink/70 transition-colors hover:border-ink hover:text-ink"
+            >
+              <UserRound className="h-3 w-3" aria-hidden="true" />
+              Account
+            </Link>
             <button
               type="button"
               onClick={logout}

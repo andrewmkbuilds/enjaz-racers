@@ -100,6 +100,8 @@ export default function ContentManager() {
     setSaving(true);
     setMessage("");
 
+    const snapshot = { form, socials };
+
     const payload = {
       hero_eyebrow: form.hero_eyebrow || "",
       hero_headline: form.hero_headline || "",
@@ -130,6 +132,8 @@ export default function ContentManager() {
       }
       setMessage("Saved. The website is updated.");
     } catch (error) {
+      setForm(snapshot.form);
+      setSocials(snapshot.socials);
       setMessage("Could not save. Please try again.");
     }
 

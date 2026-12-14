@@ -4,6 +4,7 @@ import Reveal from "@/components/site/Reveal";
 import SectionLabel from "@/components/site/SectionLabel";
 import StageSection from "@/components/engineering/StageSection";
 import EngineeringLab from "@/components/engineering/EngineeringLab";
+import EngineeringGallery from "@/components/gallery/EngineeringGallery";
 import ClosingCta from "@/components/home/ClosingCta";
 import Marquee from "@/components/site/Marquee";
 import { useCollection } from "@/hooks/useCollection";
@@ -81,6 +82,8 @@ function EngineeringPage() {
           <StageSection key={stage.id || stage.title} stage={stage} index={index} />
         ))
       )}
+
+      <EngineeringGallery />
 
       <Marquee
         items={["Concept", "Aerodynamics", "CAD", "Simulation", "Manufacturing", "Testing", "Race Preparation"]}

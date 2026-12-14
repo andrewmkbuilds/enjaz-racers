@@ -46,6 +46,7 @@ export default function TeamProfileManager() {
 
   const handleSave = async (payload) => {
     setSaving(true);
+    const previousMembers = members;
     try {
       if (creating || !active) {
         const created = await base44.entities.TeamMember.create(payload);
@@ -53,12 +54,16 @@ export default function TeamProfileManager() {
         setSelectedId(created.id);
         toast.success("Profile created");
       } else {
+        setMembers((current) =>
+          current.map((member) => (member.id === active.id ? { ...member, ...payload } : member))
+        );
         await base44.entities.TeamMember.update(active.id, payload);
         toast.success("Profile saved");
       }
       const items = await load();
       setSelectedId((current) => (items.some((item) => item.id === current) ? current : items[0]?.id ?? null));
     } catch (error) {
+      setMembers(previousMembers);
       toast.error("Could not save that profile. Check the name and role.");
     } finally {
       setSaving(false);

@@ -62,9 +62,15 @@ export default function EngineeringTeaser() {
           <div className="lg:col-span-5">
             <ul className="divide-y divide-white/10 border-y border-white/10">
               {stages.map((stage, index) => (
-                <Reveal as="li" key={stage.title} delay={index * 60} className="flex gap-5 py-5">
-                  <span className="font-mono text-[11px] tracking-[0.2em] text-brand">
-                    {stage.stage || String(index + 1).padStart(2, "0")}
+                <Reveal as="li" key={stage.title} delay={index * 60} className="group flex gap-5 py-5">
+                  <span className="shrink-0">
+                    <span className="block font-mono text-[11px] tracking-[0.2em] text-brand transition-transform duration-300 ease-out group-hover:-translate-y-0.5">
+                      {stage.stage || String(index + 1).padStart(2, "0")}
+                    </span>
+                    <span
+                      className="mt-2 block h-px w-5 bg-brand/40 transition-all duration-300 ease-out group-hover:w-9 group-hover:bg-signal"
+                      aria-hidden="true"
+                    />
                   </span>
                   <div>
                     <h3 className="font-heading text-base font-semibold uppercase tracking-tight">

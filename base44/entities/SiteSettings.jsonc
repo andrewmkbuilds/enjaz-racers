@@ -75,6 +75,10 @@
     "seo_description": {
       "type": "string",
       "maxLength": 400
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 1000
     }
   },
   "required": [],

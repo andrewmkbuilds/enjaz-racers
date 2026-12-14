@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { base44 } from "@/api/base44Client";
 import { DEFAULT_SITE } from "@/lib/defaults";
 
@@ -20,21 +20,31 @@ function clean(record) {
 export function useSiteContent() {
   const [content, setContent] = useState(cache || DEFAULT_SITE);
 
-  useEffect(() => {
-    let active = true;
-    base44.entities.SiteSettings.list("-created_date", 1)
-      .then((result) => {
-        if (!active) return;
-        const record = Array.isArray(result) ? result[0] : result?.items?.[0];
-        const merged = { ...DEFAULT_SITE, ...clean(record) };
-        cache = merged;
-        setContent(merged);
-      })
-      .catch(() => {});
-    return () => {
-      active = false;
-    };
+  const load = useCallback(async () => {
+    try {
+      const result = await base44.entities.SiteSettings.list("-created_date", 1);
+      const record = Array.isArray(result) ? result[0] : result?.items?.[0];
+      const merged = { ...DEFAULT_SITE, ...clean(record) };
+      cache = merged;
+      setContent(merged);
+      return merged;
+    } catch (error) {
+      return cache || DEFAULT_SITE;
+    }
   }, []);
+
+  useEffect(() => {
+    load();
+  }, [load]);
+
+  useEffect(() => {
+    const onRefresh = () => {
+      cache = null;
+      load();
+    };
+    window.addEventListener("native:refresh", onRefresh);
+    return () => window.removeEventListener("native:refresh", onRefresh);
+  }, [load]);
 
   return content;
 }

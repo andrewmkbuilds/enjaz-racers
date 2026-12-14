@@ -1,0 +1,49 @@
+{
+  "name": "SheetConfig",
+  "type": "object",
+  "properties": {
+    "spreadsheet_id": {
+      "type": "string",
+      "description": "Google Sheets ID of the sponsorship tracker"
+    },
+    "spreadsheet_url": {
+      "type": "string",
+      "description": "Direct link to the sponsorship tracker"
+    },
+    "newsletter_spreadsheet_id": {
+      "type": "string",
+      "description": "Google Sheets ID of the newsletter signups sheet"
+    },
+    "newsletter_spreadsheet_url": {
+      "type": "string",
+      "description": "Direct link to the newsletter signups sheet"
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 1000
+    }
+  },
+  "required": [],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

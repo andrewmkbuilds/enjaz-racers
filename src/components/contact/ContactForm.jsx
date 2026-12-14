@@ -2,6 +2,7 @@ import { useState } from "react";
 import { base44 } from "@/api/base44Client";
 import { Check, Loader2 } from "lucide-react";
 import Field, { inputClass, fieldBorder } from "@/components/forms/Field";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { cn } from "@/lib/utils";
 
 const CATEGORIES = [
@@ -108,18 +109,27 @@ export default function ContactForm() {
       </div>
 
       <Field label="Enquiry category" name="contact-category">
-        <select
-          id="contact-category"
+        <Select
           value={form.category}
-          onChange={update("category")}
-          className={inputClass}
+          onValueChange={(value) => {
+            setForm((previous) => ({ ...previous, category: value }));
+            setErrors((previous) => ({ ...previous, category: undefined }));
+          }}
         >
-          {CATEGORIES.map((category) => (
-            <option key={category.value} value={category.value}>
-              {category.label}
-            </option>
-          ))}
-        </select>
+          <SelectTrigger
+            id="contact-category"
+            className="h-[46px] w-full rounded-none border-ink/20 bg-white text-left text-sm text-ink"
+          >
+            <SelectValue placeholder="Select a category" />
+          </SelectTrigger>
+          <SelectContent>
+            {CATEGORIES.map((category) => (
+              <SelectItem key={category.value} value={category.value}>
+                {category.label}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
       </Field>
 
       <Field label="Message" name="contact-message" required error={errors.message}>

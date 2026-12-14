@@ -3,8 +3,7 @@ import { base44 } from "@/api/base44Client";
 import { toast } from "sonner";
 import { Loader2, Trash2 } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { inputClass } from "@/components/forms/Field";
-import { cn } from "@/lib/utils";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 const STATUS_OPTIONS = ["new", "contacted", "closed"];
 
@@ -28,34 +27,39 @@ function useRecords(entity) {
     load();
   }, [entity]);
 
-  return { items, loading, reload: load };
+  const removeLocally = (id) => setItems((current) => current.filter((record) => record.id !== id));
+
+  return { items, loading, reload: load, removeLocally };
 }
 
-function EnquiryCard({ record, entity, onChanged, title, meta, message }) {
+function EnquiryCard({ record, entity, onChanged, onRemoved, title, meta, message }) {
   const [status, setStatus] = useState(record.status || "new");
   const [saving, setSaving] = useState(false);
 
   const updateStatus = async (value) => {
+    const previousStatus = status;
     setStatus(value);
     setSaving(true);
     try {
       await base44.entities[entity].update(record.id, { status: value });
       toast.success("Status updated");
-      onChanged();
     } catch (error) {
+      setStatus(previousStatus);
       toast.error("Could not update status.");
+      onChanged();
     } finally {
       setSaving(false);
     }
   };
 
   const remove = async () => {
+    onRemoved(record.id);
     try {
       await base44.entities[entity].delete(record.id);
       toast.success("Enquiry deleted");
-      onChanged();
     } catch (error) {
       toast.error("Could not delete that enquiry.");
+      onChanged();
     }
   };
 
@@ -68,22 +72,25 @@ function EnquiryCard({ record, entity, onChanged, title, meta, message }) {
         </div>
         <div className="flex items-center gap-2">
           {saving ? <Loader2 className="h-3.5 w-3.5 animate-spin text-ink/70" /> : null}
-          <select
-            value={status}
-            onChange={(event) => updateStatus(event.target.value)}
-            className={cn(inputClass, "w-auto py-2 text-xs")}
-            aria-label="Enquiry status"
-          >
-            {STATUS_OPTIONS.map((option) => (
-              <option key={option} value={option}>
-                {option}
-              </option>
-            ))}
-          </select>
+          <Select value={status} onValueChange={updateStatus}>
+            <SelectTrigger
+              className="h-11 w-[132px] rounded-none border-ink/20 bg-white text-xs text-ink"
+              aria-label="Enquiry status"
+            >
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {STATUS_OPTIONS.map((option) => (
+                <SelectItem key={option} value={option}>
+                  {option}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
           <button
             type="button"
             onClick={remove}
-            className="flex h-9 w-9 items-center justify-center border border-ink/15 text-ink/70 transition-colors hover:border-destructive hover:text-destructive"
+            className="flex h-11 w-11 items-center justify-center border border-ink/15 text-ink/70 transition-colors hover:border-destructive hover:text-destructive"
             aria-label="Delete enquiry"
           >
             <Trash2 className="h-3.5 w-3.5" />
@@ -126,6 +133,7 @@ export default function EnquiryBoard() {
               record={record}
               entity="SponsorEnquiry"
               onChanged={sponsors.reload}
+              onRemoved={sponsors.removeLocally}
               title={record.company_name}
               meta={[record.contact_name, record.email, record.phone, record.amount]
                 .filter(Boolean)
@@ -152,6 +160,7 @@ export default function EnquiryBoard() {
               record={record}
               entity="ContactMessage"
               onChanged={contacts.reload}
+              onRemoved={contacts.removeLocally}
               title={record.name}
               meta={`${record.category} · ${record.email}`}
               message={record.message}

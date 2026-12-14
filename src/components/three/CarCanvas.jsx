@@ -58,7 +58,10 @@ export default function CarCanvas({ variant = "hero", className }) {
     }
 
     const canvas = renderer.domElement;
-    canvas.style.cssText = "display:block;width:100%;height:100%;";
+    // touch-action: pan-y keeps vertical page scrolling working while horizontal
+    // drags and two-finger pinches are delivered to the car instead.
+    canvas.style.cssText =
+      "display:block;width:100%;height:100%;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;";
     mount.appendChild(canvas);
 
     const scene = new THREE.Scene();
@@ -125,13 +128,102 @@ export default function CarCanvas({ variant = "hero", className }) {
     const trackPointer = !wire && !reduce && window.matchMedia("(pointer: fine)").matches;
     if (trackPointer) window.addEventListener("pointermove", onPointerMove, { passive: true });
 
+    // Touch gestures: one finger drags the car around, two fingers pinch to zoom.
+    const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+    const pointers = new Map();
+    let dragging = false;
+    let lastX = 0;
+    let lastY = 0;
+    let pinchDistance = 0;
+    let lastTouch = -10000;
+    let spin = 0;
+    let spinVelocity = 0;
+    let pitch = 0;
+    let pitchVelocity = 0;
+    let zoom = 1;
+    let zoomTarget = 1;
+    let camZ = baseZ;
+    let engagement = 1;
+    let autoSpin = 0;
+
+    const measurePinch = () => {
+      const [a, b] = Array.from(pointers.values());
+      return a && b ? Math.hypot(a.x - b.x, a.y - b.y) : 0;
+    };
+
+    const onTouchStart = (event) => {
+      if (event.pointerType === "mouse") return;
+      pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+      lastTouch = performance.now();
+      if (pointers.size === 1) {
+        dragging = true;
+        lastX = event.clientX;
+        lastY = event.clientY;
+        spinVelocity = 0;
+        pitchVelocity = 0;
+      } else {
+        dragging = false;
+        pinchDistance = measurePinch();
+      }
+    };
+
+    const onTouchMove = (event) => {
+      const point = pointers.get(event.pointerId);
+      if (!point) return;
+      point.x = event.clientX;
+      point.y = event.clientY;
+      lastTouch = performance.now();
+
+      if (pointers.size > 1) {
+        const distance = measurePinch();
+        if (pinchDistance > 0 && distance > 0) {
+          zoomTarget = clamp(zoomTarget * (pinchDistance / distance), 0.7, 1.9);
+        }
+        pinchDistance = distance;
+        return;
+      }
+
+      if (!dragging) return;
+      const dx = event.clientX - lastX;
+      const dy = event.clientY - lastY;
+      lastX = event.clientX;
+      lastY = event.clientY;
+      spin += dx * 0.009;
+      spinVelocity = dx * 0.005;
+      pitch = clamp(pitch + dy * 0.004, -0.34, 0.44);
+      pitchVelocity = dy * 0.0016;
+    };
+
+    const onTouchEnd = (event) => {
+      if (!pointers.delete(event.pointerId)) return;
+      lastTouch = performance.now();
+      if (pointers.size === 1) {
+        const [remaining] = Array.from(pointers.values());
+        dragging = true;
+        lastX = remaining.x;
+        lastY = remaining.y;
+        pinchDistance = 0;
+      } else if (pointers.size === 0) {
+        dragging = false;
+        pinchDistance = 0;
+      }
+    };
+
+    if (!reduce) {
+      canvas.addEventListener("pointerdown", onTouchStart, { passive: true });
+      canvas.addEventListener("pointermove", onTouchMove, { passive: true });
+      window.addEventListener("pointerup", onTouchEnd, { passive: true });
+      window.addEventListener("pointercancel", onTouchEnd, { passive: true });
+    }
+
     const resize = () => {
       const width = mount.clientWidth;
       const height = mount.clientHeight;
       if (!width || !height) return;
       renderer.setSize(width, height, false);
       camera.aspect = width / height;
-      camera.position.z = baseZ + (camera.aspect < 1.3 ? 2 : 0);
+      camZ = baseZ + (camera.aspect < 1.3 ? 2 : 0);
+      camera.position.z = camZ;
       camera.updateProjectionMatrix();
       if (reduce) renderer.render(scene, camera);
     };
@@ -146,35 +238,50 @@ export default function CarCanvas({ variant = "hero", className }) {
 
     const clock = new THREE.Clock();
     let frame = 0;
+    let elapsed = 0;
 
     const loop = () => {
       frame = requestAnimationFrame(loop);
       if (!visible || document.hidden) return;
 
-      const t = clock.getElapsedTime();
+      const delta = Math.min(clock.getDelta(), 0.05);
+      elapsed += delta;
+
+      // Momentum after a flick, and the cruise motion only while the car is untouched.
+      if (!dragging) spin += spinVelocity;
+      spinVelocity *= 0.9;
+      pitch += pitchVelocity;
+      pitchVelocity *= 0.86;
+      zoom += (zoomTarget - zoom) * 0.22;
+      const idle = performance.now() - lastTouch;
+      const engaged = dragging || pointers.size > 0 || idle < 1600;
+      engagement += ((engaged ? 0 : 1) - engagement) * Math.min(1, delta * 4);
 
       if (wire) {
-        group.rotation.y = t * 0.34;
-        group.rotation.x = Math.sin(t * 0.55) * 0.06;
+        autoSpin += delta * 0.34 * engagement;
+        group.rotation.y = autoSpin + spin;
+        group.rotation.x = Math.sin(elapsed * 0.55) * 0.06 * engagement + pitch;
       } else {
         // Cruising: a slow weave along the track, with the body leaning into it
-        // while the wheels turn and the asphalt scrolls underneath.
-        const cruise = t * 0.36;
-        const weave = Math.sin(cruise);
-        const targetY = -0.62 + pointer.x * 0.4 + weave * 0.12;
-        group.rotation.y += (targetY - group.rotation.y) * 0.055;
-        group.rotation.x += (-pointer.y * 0.05 - group.rotation.x) * 0.05;
+        // while the wheels turn and the asphalt scrolls underneath. The user's
+        // drag angle is kept, and the cruise eases back in once they let go.
+        const weave = Math.sin(elapsed * 0.36) * engagement;
+        const targetY = -0.62 + spin + pointer.x * 0.4 * engagement + weave * 0.12;
+        group.rotation.y += (targetY - group.rotation.y) * 0.2;
+        group.rotation.x += (pitch - pointer.y * 0.05 * engagement - group.rotation.x) * 0.16;
         group.rotation.z += (-weave * 0.035 - group.rotation.z) * 0.08;
         group.position.x += (weave * 0.55 - group.position.x) * 0.06;
-        group.position.y = Math.sin(t * 2.6) * 0.012;
+        group.position.y = Math.sin(elapsed * 2.6) * 0.012;
         wheels.forEach((wheel) => {
-          wheel.rotation.x += 0.06;
+          wheel.rotation.x += 3.6 * delta * (0.3 + 0.7 * engagement);
         });
-        if (track) track.offset.y = -t * 0.35;
-        camera.position.x += (pointer.x * 0.4 - weave * 0.2 - camera.position.x) * 0.04;
-        camera.position.y += (1.45 - pointer.y * 0.16 - camera.position.y) * 0.04;
+        if (track) track.offset.y -= 0.35 * delta * (0.3 + 0.7 * engagement);
+        camera.position.x += (pointer.x * 0.4 * engagement - weave * 0.2 - camera.position.x) * 0.04;
+        camera.position.y += (1.45 - pointer.y * 0.16 * engagement - camera.position.y) * 0.04;
         camera.lookAt(0, 0.5, 0);
       }
+
+      camera.position.z += (camZ / zoom - camera.position.z) * 0.2;
 
       renderer.render(scene, camera);
     };
@@ -191,6 +298,12 @@ export default function CarCanvas({ variant = "hero", className }) {
       observer.disconnect();
       io.disconnect();
       if (trackPointer) window.removeEventListener("pointermove", onPointerMove);
+      if (!reduce) {
+        canvas.removeEventListener("pointerdown", onTouchStart);
+        canvas.removeEventListener("pointermove", onTouchMove);
+        window.removeEventListener("pointerup", onTouchEnd);
+        window.removeEventListener("pointercancel", onTouchEnd);
+      }
       Object.values(materials).forEach((material) => material.dispose());
       group.traverse((child) => {
         if (child.isMesh) {

@@ -1,0 +1,49 @@
+{
+  "name": "NewsletterSubscriber",
+  "type": "object",
+  "properties": {
+    "email": {
+      "type": "string",
+      "description": "Subscriber email address, stored lower case"
+    },
+    "name": {
+      "type": "string",
+      "maxLength": 120
+    },
+    "source": {
+      "type": "string",
+      "maxLength": 120,
+      "description": "Where the signup came from, e.g. Website footer"
+    },
+    "synced_to_sheet": {
+      "type": "boolean",
+      "default": false,
+      "description": "Set once the signup has been added to the newsletter Google Sheet"
+    }
+  },
+  "required": [
+    "email"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
