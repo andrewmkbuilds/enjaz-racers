@@ -43,6 +43,7 @@ function EngineeringPage() {
         title="Designed with purpose. Built for performance."
         description="A record of how the car is developed: what we researched, what we modelled, what we manufactured and what the testing told us."
         image={IMAGES.cad}
+        path="/engineering"
         meta={["Concept", "Aerodynamics", "CAD", "Simulation", "Manufacturing", "Testing"]}
       />
 

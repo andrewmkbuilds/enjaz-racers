@@ -28,6 +28,9 @@ export default function SiteFooter({ content }) {
               <RuneMark className="text-signal/80" runeClassName="h-5 w-5" />
             </div>
             <p className="mt-6 max-w-sm text-sm leading-relaxed text-white/60">{content?.footer_description}</p>
+            <p className="mt-4 font-mono text-[10px] uppercase leading-relaxed tracking-[0.2em] text-white/60">
+              Representing The Indian High School, Oud Metha, Dubai
+            </p>
 
             <div className="mt-8">
               <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-white/65">

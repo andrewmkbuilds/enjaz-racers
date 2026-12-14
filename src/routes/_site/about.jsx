@@ -35,6 +35,7 @@ function AboutPage() {
         title="Built on engineering. Driven by ambition."
         description="A STEM Racing team from Dubai with a simple standard: understand the car completely, and let preparation do the talking."
         image={IMAGES.workshop}
+        path="/about"
         meta={["Dubai, UAE", "STEM Racing", "Nationals 2026"]}
       />
 

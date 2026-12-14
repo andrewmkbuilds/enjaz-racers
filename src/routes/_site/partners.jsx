@@ -2,12 +2,14 @@ import { createFileRoute } from "@tanstack/react-router";
 import PageHeader from "@/components/site/PageHeader";
 import Reveal from "@/components/site/Reveal";
 import SectionLabel from "@/components/site/SectionLabel";
-import ActionLink from "@/components/site/ActionLink";
 import EmptyState from "@/components/site/EmptyState";
-import TierCard, { PartnerLogo } from "@/components/partners/TierCard";
+import { PartnerLogo } from "@/components/partners/TierCard";
 import SponsorForm from "@/components/partners/SponsorForm";
+import PartnershipPackages from "@/components/partners/PartnershipPackages";
+import BudgetBreakdown from "@/components/partners/BudgetBreakdown";
+import SupportOurJourney from "@/components/partners/SupportOurJourney";
 import { useCollection } from "@/hooks/useCollection";
-import { DEFAULT_TIERS, DEFAULT_WHY_PARTNER } from "@/lib/defaults";
+import { DEFAULT_WHY_PARTNER } from "@/lib/defaults";
 import { IMAGES } from "@/lib/brand";
 import { pageMeta } from "@/lib/seo";
 
@@ -16,17 +18,14 @@ export const Route = createFileRoute("/_site/partners")({
     pageMeta({
       title: "Partners & Sponsorship — Enjaz Racers STEM Racing Dubai",
       description:
-        "Partner with Enjaz Racers, a STEM Racing team in Dubai. Sponsorship tiers from AED 1,000, with brand visibility, STEM association and engineering exposure at national level.",
+        "Partner with Enjaz Racers, a STEM Racing team in Dubai. Four sponsorship packages from AED 350, with a published AED 5,000 programme budget and national-level visibility.",
       path: "/partners",
     }),
   component: PartnersPage,
 });
 
 function PartnersPage() {
-  const tiers = useCollection("SponsorshipTier", { sort: "order" });
   const partners = useCollection("Partner", { sort: "order", filter: { published: true } });
-
-  const tierList = tiers.items.length > 0 ? tiers.items : DEFAULT_TIERS;
 
   return (
     <>
@@ -35,6 +34,7 @@ function PartnersPage() {
         title="Your brand. Our drive."
         description="Partner with Enjaz Racers and become part of a journey driven by engineering, innovation, and ambition."
         image={IMAGES.race}
+        path="/partners"
         meta={["Dubai, UAE", "STEM Racing", "Sponsorship 2026"]}
       />
 
@@ -63,46 +63,16 @@ function PartnersPage() {
         </div>
       </section>
 
-      <section className="border-y border-ink/10 bg-white py-20 md:py-28">
-        <div className="mx-auto max-w-[1400px] px-5 md:px-8">
-          <div className="flex flex-wrap items-end justify-between gap-6">
-            <Reveal>
-              <SectionLabel>Opportunities / 02</SectionLabel>
-              <h2 className="mt-6 font-heading text-[clamp(1.9rem,4vw,3.2rem)] font-semibold uppercase leading-[0.95] tracking-[-0.03em] text-ink">
-                Partnership tiers
-              </h2>
-            </Reveal>
-            <Reveal delay={60}>
-              <p className="max-w-sm text-sm leading-relaxed text-ink/70">
-                These are starting amounts, not fixed packages. Every partnership is shaped around
-                what the partner wants to achieve.
-              </p>
-            </Reveal>
-          </div>
+      <PartnershipPackages />
 
-          <div className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
-            {tierList.map((tier, index) => (
-              <Reveal key={tier.id || tier.name} delay={index * 60} className="h-full">
-                <TierCard tier={tier} index={index} />
-              </Reveal>
-            ))}
-          </div>
+      <BudgetBreakdown />
 
-          <Reveal delay={100} className="mt-10">
-            <ActionLink to="/partners" hash="enquire">
-              Request the sponsorship proposal
-              <span aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-1">
-                →
-              </span>
-            </ActionLink>
-          </Reveal>
-        </div>
-      </section>
+      <SupportOurJourney />
 
-      <section className="bg-paper py-20 md:py-28">
+      <section className="border-t border-ink/10 bg-white py-20 md:py-28">
         <div className="mx-auto max-w-[1400px] px-5 md:px-8">
           <Reveal>
-            <SectionLabel>Our partners / 03</SectionLabel>
+            <SectionLabel>Our partners / 05</SectionLabel>
             <h2 className="mt-6 font-heading text-[clamp(1.7rem,3.4vw,2.6rem)] font-semibold uppercase leading-[0.95] tracking-[-0.03em] text-ink">
               Powered by partners
             </h2>
@@ -135,7 +105,7 @@ function PartnersPage() {
         <div className="mx-auto max-w-[1400px] px-5 md:px-8">
           <div className="grid gap-12 lg:grid-cols-12">
             <Reveal className="lg:col-span-5">
-              <SectionLabel tone="dark">Become a partner / 04</SectionLabel>
+              <SectionLabel tone="dark">Become a partner / 06</SectionLabel>
               <h2 className="mt-6 font-heading text-[clamp(1.9rem,4vw,3.2rem)] font-semibold uppercase leading-[0.95] tracking-[-0.03em]">
                 Start the conversation
               </h2>

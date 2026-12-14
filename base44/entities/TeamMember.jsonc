@@ -3,11 +3,32 @@
   "type": "object",
   "properties": {
     "name": {
-      "type": "string"
+      "type": "string",
+      "description": "Full name as it appears on the team page"
     },
     "role": {
       "type": "string",
-      "description": "e.g. Team Principal, Design Lead"
+      "description": "Short description of their part in the team, e.g. Student, Design Lead"
+    },
+    "class_section": {
+      "type": "string",
+      "maxLength": 20,
+      "description": "School class section, e.g. 8L"
+    },
+    "quote": {
+      "type": "string",
+      "maxLength": 300,
+      "description": "Optional quote shown inside the member's card, stored and displayed exactly as written"
+    },
+    "email": {
+      "type": "string",
+      "maxLength": 160,
+      "description": "School email address. Used only to build a contact link; never displayed on the page."
+    },
+    "portfolio_url": {
+      "type": "string",
+      "maxLength": 300,
+      "description": "Optional personal website, shown as a small link on the member's card"
     },
     "bio": {
       "type": "string",

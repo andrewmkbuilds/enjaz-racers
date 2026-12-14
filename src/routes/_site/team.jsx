@@ -3,7 +3,7 @@ import PageHeader from "@/components/site/PageHeader";
 import Reveal from "@/components/site/Reveal";
 import SectionLabel from "@/components/site/SectionLabel";
 import TeamProfile from "@/components/team/TeamProfile";
-import TeamQuotes from "@/components/team/TeamQuotes";
+import OfficialRecognition from "@/components/team/OfficialRecognition";
 import EmptyState from "@/components/site/EmptyState";
 import ActionLink from "@/components/site/ActionLink";
 import { useCollection } from "@/hooks/useCollection";
@@ -15,7 +15,7 @@ export const Route = createFileRoute("/_site/team")({
     pageMeta({
       title: "The Team — Enjaz Racers STEM Racing, Dubai",
       description:
-        "The engineers, designers, manufacturers and managers behind Enjaz Racers, a student STEM Racing team in Dubai, UAE.",
+        "Enjaz Racers is a student STEM Racing team from The Indian High School, Dubai. Meet the five students representing their school in STEM Racing.",
       path: "/team",
     }),
   component: TeamPage,
@@ -37,9 +37,10 @@ function TeamPage() {
       <PageHeader
         eyebrow="The Team / Enjaz Racers"
         title="One team. One direction."
-        description="Designers, engineers, manufacturers and managers working to the same brief — because a racing car is only ever the product of a functioning team."
+        description="Five students of The Indian High School, Oud Metha, working to the same brief — because a racing car is only ever the product of a functioning team."
         image={IMAGES.workshop}
-        meta={["Dubai, UAE", "STEM Racing", "2026 Programme"]}
+        path="/team"
+        meta={["The Indian High School, Dubai", "Oud Metha", "STEM Racing 2026"]}
       />
 
       <section className="bg-paper py-20 md:py-28">
@@ -59,24 +60,49 @@ function TeamPage() {
             </Reveal>
           </div>
 
+          <Reveal delay={80} className="mt-10">
+            <div className="flex flex-col gap-6 border border-ink/10 bg-white p-6 md:flex-row md:items-center md:justify-between md:p-8">
+              <div className="flex items-start gap-4">
+                <span className="mt-2 h-2 w-2 shrink-0 bg-signal" aria-hidden="true" />
+                <div>
+                  <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-ink/70">
+                    Representing
+                  </p>
+                  <p className="mt-2 font-heading text-xl font-semibold uppercase leading-tight tracking-tight text-ink md:text-2xl">
+                    The Indian High School, Dubai
+                  </p>
+                  <p className="mt-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-ink/65">
+                    Oud Metha, Dubai, UAE
+                  </p>
+                </div>
+              </div>
+              <p className="max-w-sm text-sm leading-relaxed text-ink/70">
+                All five members of Enjaz Racers are students of The Indian High School, Oud Metha,
+                representing their school through STEM Racing.
+              </p>
+            </div>
+          </Reveal>
+
+          <OfficialRecognition />
+
           <div className="mt-12">
             {loading ? (
-              <div className="space-y-3">
+              <div className="grid gap-px bg-ink/10 sm:grid-cols-2 lg:grid-cols-3">
                 {[0, 1, 2].map((index) => (
-                  <div key={index} className="grid animate-pulse gap-px bg-ink/10 md:grid-cols-12">
-                    <div className="min-h-[200px] bg-ink/15 md:col-span-4" />
-                    <div className="space-y-3 bg-white p-7 md:col-span-8">
-                      <div className="h-3 w-10 bg-ink/10" />
-                      <div className="h-6 w-1/2 bg-ink/10" />
+                  <div key={index} className="animate-pulse bg-white">
+                    <div className="aspect-[4/3] bg-ink/15" />
+                    <div className="space-y-3 p-6">
+                      <div className="h-6 w-2/3 bg-ink/10" />
                       <div className="h-3 w-1/3 bg-ink/10" />
+                      <div className="h-3 w-full bg-ink/10" />
                     </div>
                   </div>
                 ))}
               </div>
             ) : members.length > 0 ? (
-              <div className="space-y-3">
+              <div className="grid gap-px bg-ink/10 sm:grid-cols-2 lg:grid-cols-3">
                 {members.map((member, index) => (
-                  <Reveal key={member.id} delay={index * 40}>
+                  <Reveal key={member.id} delay={index * 40} className="h-full">
                     <TeamProfile member={member} index={index} />
                   </Reveal>
                 ))}
@@ -91,12 +117,10 @@ function TeamPage() {
         </div>
       </section>
 
-      <TeamQuotes />
-
       <section className="bg-ink py-20 text-white md:py-24">
         <div className="mx-auto max-w-[1400px] px-5 md:px-8">
           <Reveal>
-            <SectionLabel tone="dark">Disciplines / 03</SectionLabel>
+            <SectionLabel tone="dark">Disciplines / 02</SectionLabel>
             <h2 className="mt-6 max-w-2xl font-heading text-[clamp(1.7rem,3.4vw,2.6rem)] font-semibold uppercase leading-[0.95] tracking-[-0.03em]">
               Every role carries the car
             </h2>

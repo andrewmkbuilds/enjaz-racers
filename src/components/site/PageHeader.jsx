@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useRouter, useRouterState } from "@tanstack/react-router";
+import { useRouter } from "@tanstack/react-router";
 import JsonLd from "@/components/seo/JsonLd";
 import { breadcrumbSchema } from "@/lib/seo";
 import { ArrowLeft } from "lucide-react";
@@ -18,14 +18,13 @@ const PAGE_NAMES = {
   "/contact": "Contact",
 };
 
-export default function PageHeader({ eyebrow, title, description, image = IMAGES.garage, meta }) {
+export default function PageHeader({ eyebrow, title, description, image = IMAGES.garage, meta, path }) {
   const router = useRouter();
-  const pathname = useRouterState({ select: (state) => state.location.pathname });
   const [native, setNative] = useState(false);
-  const trail = PAGE_NAMES[pathname]
+  const trail = path && PAGE_NAMES[path]
     ? [
         { name: "Home", path: "/" },
-        { name: PAGE_NAMES[pathname], path: pathname },
+        { name: PAGE_NAMES[path], path },
       ]
     : null;
 

@@ -30,6 +30,7 @@ function ContactPage() {
         title="Talk to the team."
         description="Sponsorship, collaboration or a straight question about the car — every message reaches the team."
         image={IMAGES.garage}
+        path="/contact"
         meta={["Dubai, UAE", "Sponsorship", "Collaboration"]}
       />
 

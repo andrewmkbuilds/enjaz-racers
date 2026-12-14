@@ -11,6 +11,9 @@ const BIO_MAX = 900;
 const EMPTY = {
   name: "",
   role: "",
+  class_section: "",
+  email: "",
+  portfolio_url: "",
   bio: "",
   portrait_url: "",
   linkedin_url: "",
@@ -25,6 +28,9 @@ function toForm(member) {
     ...EMPTY,
     name: member.name ?? "",
     role: member.role ?? "",
+    class_section: member.class_section ?? "",
+    email: member.email ?? "",
+    portfolio_url: member.portfolio_url ?? "",
     bio: member.bio ?? "",
     portrait_url: member.portrait_url ?? "",
     linkedin_url: member.linkedin_url ?? "",
@@ -60,6 +66,9 @@ export default function TeamMemberEditor({ member, saving, onSave, onDelete, onC
     onSave({
       name: form.name.trim(),
       role: form.role.trim(),
+      class_section: form.class_section.trim(),
+      email: form.email.trim(),
+      portfolio_url: form.portfolio_url.trim(),
       bio: form.bio.trim(),
       portrait_url: form.portrait_url || "",
       linkedin_url: form.linkedin_url.trim(),
@@ -150,6 +159,49 @@ export default function TeamMemberEditor({ member, saving, onSave, onDelete, onC
             <p className="mt-1.5 text-xs leading-relaxed text-ink/70">
               Write in third person, lead with their role on the car, and keep claims to what the team can verify.
             </p>
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-3">
+            <div>
+              <label htmlFor="team-class" className="font-mono text-[10px] uppercase tracking-[0.2em] text-ink/70">
+                Class section
+              </label>
+              <input
+                id="team-class"
+                value={form.class_section}
+                onChange={(event) => setValue("class_section", event.target.value)}
+                placeholder="e.g. 8L"
+                className={cn(inputClass, "mt-2")}
+              />
+            </div>
+            <div>
+              <label htmlFor="team-email" className="font-mono text-[10px] uppercase tracking-[0.2em] text-ink/70">
+                Email
+              </label>
+              <input
+                id="team-email"
+                type="email"
+                value={form.email}
+                onChange={(event) => setValue("email", event.target.value)}
+                placeholder="name@ihsdubai.org"
+                className={cn(inputClass, "mt-2")}
+              />
+              <p className="mt-1.5 text-xs leading-relaxed text-ink/70">
+                Used only for the Contact button. The address is never printed on the card.
+              </p>
+            </div>
+            <div>
+              <label htmlFor="team-portfolio" className="font-mono text-[10px] uppercase tracking-[0.2em] text-ink/70">
+                Portfolio URL
+              </label>
+              <input
+                id="team-portfolio"
+                value={form.portfolio_url}
+                onChange={(event) => setValue("portfolio_url", event.target.value)}
+                placeholder="https://example.com"
+                className={cn(inputClass, "mt-2")}
+              />
+            </div>
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2">
